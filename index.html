@@ -1,762 +1,2388 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>메타인지 어원 단어장 (13~15강)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Pretendard', sans-serif; background-color: #f0fdfa; overflow-x: hidden; }
-        ::-webkit-scrollbar { width: 0px; background: transparent; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>얼룩말영어학원 수현T | LINK Connections 통합판 (Season 1+2 · Day 01~21 · 336어 + 무한 믹스)</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS (LIGHT & DARK MODE, ZERO EXTERNAL CDNs)
+       ========================================================================= */
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --ink-sub: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --tile-bg: #eef2f6;
+      --tile-hover: #e2e8f0;
+      --tile-sel-bg: #1e293b;
+      --tile-sel-fg: #ffffff;
 
-        .accordion-content { transition: max-height 0.35s ease-in-out, padding 0.35s ease-in-out, opacity 0.35s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
-        .accordion-content.open { max-height: 400px; opacity: 1; padding-top: 1rem; padding-bottom: 1rem; }
-        
-        .perspective-1000 { perspective: 1000px; }
-        .transform-style-3d { transform-style: preserve-3d; }
-        .backface-hidden { backface-visibility: hidden; }
-        .rotate-y-180 { transform: rotateY(180deg); }
-        .flip-card-inner { transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); }
+      /* NYT Connections 4-Tier Palette (Light) */
+      --t0-bg: #f9df6d; --t0-fg: #1f2937;
+      --t1-bg: #a0c35a; --t1-fg: #143601;
+      --t2-bg: #b0c4ef; --t2-fg: #102a63;
+      --t3-bg: #ba81c5; --t3-fg: #3b0764;
 
-        .tab-btn.active { color: #0f766e; border-bottom-color: #0f766e; font-weight: 800; background-color: #ccfbf1; }
+      --accent: #2563eb;
+      --ok: #059669;
+      --danger: #e11d48;
+      --amber: #d97706;
 
-        .app-container { max-width: 480px; margin: 0 auto; background-color: #ffffff; min-height: 100vh; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
-    </style>
+      --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --surface: #1e293b;
+      --ink: #f8fafc;
+      --ink-sub: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #273549;
+      --tile-bg: #1e293b;
+      --tile-hover: #2c3c54;
+      --tile-sel-bg: #f8fafc;
+      --tile-sel-fg: #0f172a;
+
+      /* NYT Connections 4-Tier Palette (Dark) */
+      --t0-bg: #d4b43e; --t0-fg: #111827;
+      --t1-bg: #6e9435; --t1-fg: #ffffff;
+      --t2-bg: #4a74b8; --t2-fg: #ffffff;
+      --t3-bg: #8a4f9a; --t3-fg: #ffffff;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px 10px 40px;
+      line-height: 1.45;
+      word-break: keep-all;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* =========================================================================
+       2. MAIN SHELL & HEADER
+       ========================================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: 620px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      padding: 16px 15px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--ink);
+      color: var(--card);
+      font-size: 10.2px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: -0.02em;
+    }
+
+    .util-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 10.8px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      transition: all 0.14s ease;
+    }
+    .util-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .util-btn.active { background: var(--ink); border-color: var(--ink); color: var(--card); }
+
+    .header-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .game-title {
+      font-size: clamp(18px, 4.6vw, 22.5px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .game-sub {
+      font-size: 11.6px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .progress-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(5, 150, 105, 0.12);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      color: var(--ok);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 11.2px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       3. MODE / PACK SELECTOR BAR & DAY PILLS
+       ========================================================================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      padding: 7px 4px;
+      border-radius: 9px;
+      font-size: clamp(10px, 2.5vw, 11.2px);
+      font-weight: 800;
+      color: var(--ink-sub);
+      text-align: center;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .mode-tab:hover { color: var(--ink); }
+    .mode-tab.active {
+      background: var(--ink);
+      color: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .day-pill {
+      padding: 6px 2px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 10.6px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: all 0.14s ease;
+    }
+    .day-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .day-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card);
+    }
+    .day-pill.cleared {
+      border-color: rgba(5, 150, 105, 0.55);
+      background: rgba(5, 150, 105, 0.1);
+      color: var(--ok);
+    }
+    .day-pill.cleared.active {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+    .day-pill.failed {
+      border-color: rgba(225, 29, 72, 0.45);
+      background: rgba(225, 29, 72, 0.08);
+      color: var(--danger);
+    }
+    .day-pill.failed.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+    .day-icon { font-size: 10px; line-height: 1; }
+
+    /* Endless Mix Bar */
+    .mix-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(138, 79, 154, 0.14), rgba(37, 99, 235, 0.12));
+      border: 1.5px solid rgba(138, 79, 154, 0.35);
+      border-radius: 12px;
+      padding: 8px 11px;
+      flex-wrap: wrap;
+    }
+    .mix-bar.show { display: flex; }
+
+    .mix-info {
+      font-size: 11.8px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .mix-new-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--card);
+      font-size: 11.2px;
+      font-weight: 800;
+      transition: opacity 0.14s ease;
+    }
+    .mix-new-btn:hover { opacity: 0.88; }
+
+    .sub-info-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.6px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+    }
+
+    .timer-tag {
+      font-family: var(--font-mono);
+      font-size: 11.2px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       4. TOAST & HINT BANNER
+       ========================================================================= */
+    .toast-layer {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 250;
+      background: var(--ink);
+      color: var(--card);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.8px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+    .toast-layer.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hint-banner {
+      display: none;
+      background: rgba(217, 119, 6, 0.12);
+      border: 1.5px solid rgba(217, 119, 6, 0.45);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8.5px 12px;
+      font-size: 11.8px;
+      font-weight: 700;
+      line-height: 1.42;
+      animation: fadeSlide 0.22s ease;
+    }
+    .hint-banner.show { display: block; }
+
+    /* =========================================================================
+       5. SOLVED BANNERS & ACCORDION EXPLANATIONS
+       ========================================================================= */
+    .solved-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7.5px;
+    }
+
+    .solved-card {
+      border-radius: 12px;
+      padding: 11px 13px;
+      animation: popReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-sm);
+    }
+    .solved-card.t0 { background: var(--t0-bg); color: var(--t0-fg); }
+    .solved-card.t1 { background: var(--t1-bg); color: var(--t1-fg); }
+    .solved-card.t2 { background: var(--t2-bg); color: var(--t2-fg); }
+    .solved-card.t3 { background: var(--t3-bg); color: var(--t3-fg); }
+
+    .sc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sc-tier {
+      font-size: 10px;
+      font-weight: 900;
+      opacity: 0.85;
+    }
+
+    .sc-cat {
+      font-size: 13px;
+      font-weight: 900;
+      margin-top: 1px;
+      line-height: 1.28;
+    }
+
+    .sc-words {
+      font-size: 11.6px;
+      font-weight: 800;
+      margin-top: 3px;
+      letter-spacing: 0.02em;
+    }
+
+    .sc-acc-btn {
+      flex-shrink: 0;
+      font-size: 10.2px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      color: inherit;
+      white-space: nowrap;
+    }
+    body.dark .sc-acc-btn { background: rgba(0, 0, 0, 0.22); border-color: rgba(255, 255, 255, 0.2); }
+
+    .sc-notes {
+      display: none;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(15, 23, 42, 0.15);
+      flex-direction: column;
+      gap: 5.5px;
+    }
+    body.dark .sc-notes { border-top-color: rgba(255, 255, 255, 0.18); }
+    .sc-notes.open { display: flex; }
+
+    .note-meta {
+      background: rgba(255, 255, 255, 0.72);
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11.2px;
+      line-height: 1.42;
+    }
+    body.dark .note-meta {
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+    }
+
+    .word-gloss-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .wg-item {
+      background: rgba(255, 255, 255, 0.78);
+      color: #0f172a;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11px;
+      line-height: 1.32;
+    }
+    body.dark .wg-item {
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+    }
+    .wg-w { font-weight: 900; display: block; font-size: 11.2px; }
+
+    /* =========================================================================
+       6. 4x4 WORD TILE GRID (MOBILE-SAFE 360px+)
+       ========================================================================= */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7.5px;
+    }
+
+    .word-tile {
+      aspect-ratio: 1.26 / 1;
+      min-height: 60px;
+      background: var(--tile-bg);
+      color: var(--ink);
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      padding: 5px 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(10.5px, 2.7vw, 13.2px);
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      line-height: 1.14;
+      overflow-wrap: anywhere;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.06);
+    }
+
+    .word-tile.long-word {
+      font-size: clamp(9.2px, 2.3vw, 11.8px);
+      letter-spacing: -0.025em;
+    }
+
+    .word-tile.xlong-word {
+      font-size: clamp(8.2px, 2vw, 10.6px);
+      letter-spacing: -0.04em;
+    }
+
+    .word-tile:hover:not(.selected) { background: var(--tile-hover); }
+
+    .word-tile.selected {
+      background: var(--tile-sel-bg);
+      color: var(--tile-sel-fg);
+      transform: scale(0.95);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.24);
+    }
+
+    .word-tile.hint-pulse {
+      border-color: var(--amber);
+      animation: hintPulse 1.25s ease-in-out infinite;
+    }
+
+    .word-tile.hop { animation: tileHop 0.34s ease; }
+    .word-tile.shake { animation: tileShake 0.42s ease; }
+
+    @keyframes tileHop {
+      0%, 100% { transform: translateY(0) scale(0.95); }
+      45% { transform: translateY(-9px) scale(1.02); }
+    }
+    @keyframes tileShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @keyframes hintPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.7); }
+    }
+    @keyframes popReveal {
+      0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       7. MISTAKES, CONTROLS & END-OF-GAME BAR
+       ========================================================================= */
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .dots-wrap { display: inline-flex; gap: 6px; }
+    .life-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--ink);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .life-dot.lost { transform: scale(0.35); opacity: 0.16; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .ctrl-btn {
+      padding: 9.5px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      transition: all 0.14s ease;
+    }
+    .ctrl-btn:hover:not(:disabled) { background: var(--surface); }
+    .ctrl-btn:disabled { opacity: 0.34; cursor: not-allowed; }
+    .ctrl-btn.submit-btn {
+      background: var(--ink);
+      color: var(--card);
+      padding: 9.5px 20px;
+    }
+    .ctrl-btn.hint-btn {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: rgba(217, 119, 6, 0.08);
+    }
+
+    .end-actions {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .end-actions.show { display: grid; }
+
+    .end-btn {
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .end-btn-primary { background: var(--ink); color: var(--card); }
+    .end-btn-outline { border: 1.5px solid var(--ink); color: var(--ink); background: var(--card); }
+
+    .footer-utils {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+      font-size: 10.6px;
+      color: var(--muted);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .reset-btn {
+      font-size: 10.8px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .reset-btn:hover { color: var(--danger); border-color: var(--danger); }
+    .reset-btn.confirming { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+
+    /* =========================================================================
+       8. MODALS (RESULTS, REVIEW VAULT, HOW TO PLAY)
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 550px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 17px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: popReveal 0.24s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 9px;
+    }
+    .modal-title { font-size: 16.5px; font-weight: 900; }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: var(--surface); color: var(--ink); }
+
+    .rank-hero {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 10px;
+    }
+    .rank-title { font-size: 17.5px; font-weight: 900; }
+    .rank-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 6px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .emoji-grid {
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: 3px;
+      padding: 6px 0;
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .m-btn {
+      padding: 10.5px 12px;
+      border-radius: 11px;
+      font-size: 12.2px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .m-btn-primary { background: var(--ink); color: var(--card); }
+    .m-btn-ok { background: var(--ok); color: #ffffff; }
+
+    /* Vault Toolbar */
+    .vault-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vault-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .teacher-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .teacher-toggle input { accent-color: var(--accent); width: 14px; height: 14px; }
+
+    .vault-search {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.2px;
+      outline: none;
+    }
+    .vault-search:focus { border-color: var(--accent); }
+
+    .filter-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .f-pill {
+      padding: 4.5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-sub);
+    }
+    .f-pill.active { background: var(--ink); border-color: var(--ink); color: var(--card); }
+
+    .vault-list { display: flex; flex-direction: column; gap: 9px; }
+    .vault-empty {
+      text-align: center;
+      padding: 26px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+    .vault-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* How To Play */
+    .rule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.2px;
+      color: var(--ink-sub);
+    }
+    .rule-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .rule-item strong { color: var(--ink); }
+
+    @media (max-width: 420px) {
+      .app-shell { padding: 13px 10px 16px; border-radius: 16px; }
+      .board-grid { gap: 5.5px; }
+      .word-tile { min-height: 55px; border-radius: 9px; }
+      .word-gloss-grid { grid-template-columns: 1fr; }
+      .ctrl-btn { padding: 8.5px 10px; font-size: 11.4px; }
+      .ctrl-btn.submit-btn { padding: 8.5px 15px; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="app-container flex flex-col h-screen overflow-hidden">
-    
-    <header class="bg-teal-700 text-white p-4 sticky top-0 z-20 flex justify-between items-center shadow-lg rounded-b-xl">
-        <div>
-            <h1 class="text-xl font-extrabold tracking-tight"><i class="fa-solid fa-layer-group mr-2"></i>메타인지 단어장</h1>
-            <p class="text-xs text-teal-100 mt-1 font-medium">13강(쇼핑) · 14강(스포츠) · 15강(여행)</p>
-        </div>
-        <button onclick="toggleMode()" id="modeToggleBtn" class="bg-white text-teal-700 px-3 py-1.5 rounded-full text-sm font-bold shadow-md hover:bg-teal-50 transition transform active:scale-95">
-            <i class="fa-solid fa-clone mr-1"></i> 카드모드
-        </button>
+  <div id="toast" class="toast-layer" role="status" aria-live="polite"></div>
+
+  <main class="app-shell">
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+      <span class="brand-pill">얼룩말영어학원 수현T · LINK Connections</span>
+      <div class="util-group">
+        <button id="btnDark" class="util-btn" type="button" aria-label="다크 모드">🌙 다크</button>
+        <button id="btnSound" class="util-btn" type="button" aria-label="효과음">🔇 소리</button>
+        <button id="btnVault" class="util-btn" type="button">📖 생존 어원장</button>
+        <button id="btnRules" class="util-btn" type="button">❓ 규칙</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header-main">
+      <div>
+        <h1 class="game-title">LINK Connections 통합판</h1>
+        <p class="game-sub">Season 1+2 · Day 01~21 (336어) + 무한 믹스</p>
+      </div>
+      <div id="progressBadge" class="progress-badge">0/21 클리어</div>
     </header>
 
-    <div class="flex bg-white shadow-sm sticky top-[72px] z-10 border-b border-gray-200">
-        <button id="tab-13" onclick="setLesson(13)" class="tab-btn active flex-1 py-3.5 text-sm text-gray-500 border-b-2 border-transparent transition duration-200"><i class="fa-solid fa-cart-shopping mr-1"></i> 13강</button>
-        <button id="tab-14" onclick="setLesson(14)" class="tab-btn flex-1 py-3.5 text-sm text-gray-500 border-b-2 border-transparent transition duration-200"><i class="fa-solid fa-medal mr-1"></i> 14강</button>
-        <button id="tab-15" onclick="setLesson(15)" class="tab-btn flex-1 py-3.5 text-sm text-gray-500 border-b-2 border-transparent transition duration-200"><i class="fa-solid fa-plane-departure mr-1"></i> 15강</button>
+    <!-- Mode Selector Bar -->
+    <nav id="modeTabs" class="mode-tabs" aria-label="모드 선택">
+      <button type="button" class="mode-tab active" data-mode="week1">Week 1 (01–07)</button>
+      <button type="button" class="mode-tab" data-mode="week2">Week 2 (08–14)</button>
+      <button type="button" class="mode-tab" data-mode="week3">Week 3 (15–21)</button>
+      <button type="button" class="mode-tab" data-mode="mix">🎲 무한 믹스</button>
+    </nav>
+
+    <!-- Day Pills (Week 1 / Week 2 / Week 3) -->
+    <div id="dayPills" class="day-pills" aria-label="일자 선택"></div>
+
+    <!-- Endless Mix Bar -->
+    <div id="mixBar" class="mix-bar">
+      <div class="mix-info" id="mixInfo">🎲 무한 믹스 연승: 0연승 (최고 0)</div>
+      <button id="btnNewMix" class="mix-new-btn" type="button">🔄 새 보드 뽑기</button>
     </div>
 
-    <main id="listView" class="flex-1 overflow-y-auto p-4 space-y-6 pb-24 bg-gray-50">
-        <!-- JS 렌더링 영역 -->
-    </main>
-
-    <div id="flashcardView" class="hidden absolute inset-0 bg-gray-900 bg-opacity-95 z-30 flex-col pb-10">
-        <div class="flex justify-between items-center p-5 text-white">
-            <span id="flashcardCounter" class="text-sm font-bold bg-gray-800 px-4 py-1.5 rounded-full border border-gray-600 shadow-inner">1 / 50</span>
-            <button onclick="toggleMode()" class="text-gray-400 hover:text-white transition transform hover:rotate-90"><i class="fa-solid fa-xmark text-3xl"></i></button>
-        </div>
-
-        <div class="flex-1 flex items-center justify-center p-6 w-full perspective-1000">
-            <div id="flashcard" class="w-full h-[68vh] max-w-sm relative transform-style-3d flip-card-inner cursor-pointer" onclick="flipCard()">
-                
-                <!-- 플래시카드 앞면 -->
-                <div class="absolute inset-0 w-full h-full bg-white rounded-3xl shadow-2xl backface-hidden flex flex-col justify-center items-center p-8 text-center border-b-8 border-teal-500">
-                    <span id="cardGroup" class="absolute top-6 text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full border border-teal-200">그룹</span>
-                    <h2 id="cardWord" class="text-4xl font-black text-gray-800 mb-4 tracking-tight break-words">Word</h2>
-                    <p class="text-gray-400 text-sm mt-6 font-medium animate-pulse"><i class="fa-solid fa-hand-pointer mr-2"></i>카드를 눌러 어원 보기</p>
-                </div>
-
-                <!-- 플래시카드 뒷면 -->
-                <div class="absolute inset-0 w-full h-full bg-teal-800 rounded-3xl shadow-2xl backface-hidden rotate-y-180 flex flex-col p-6 text-white overflow-y-auto border-b-8 border-teal-950">
-                    <h2 id="cardWordBack" class="text-2xl font-bold mb-2 border-b border-teal-600 pb-2 text-teal-200">Word</h2>
-                    <p id="cardMeaning" class="text-2xl font-black mb-5 text-white">의미</p>
-                    
-                    <div class="bg-teal-900 bg-opacity-50 rounded-xl p-4 mb-4 shadow-inner">
-                        <p class="text-[0.7rem] text-teal-300 mb-2 font-bold uppercase tracking-wider"><i class="fa-solid fa-book-open mr-1"></i> 어원 스토리 (Semantic Shift)</p>
-                        <p id="cardRoot" class="text-sm leading-relaxed text-teal-50 font-medium">어원 설명</p>
-                    </div>
-                    
-                    <div class="bg-teal-900 bg-opacity-50 rounded-xl p-4 shadow-inner">
-                        <p class="text-[0.7rem] text-amber-300 mb-2 font-bold uppercase tracking-wider"><i class="fa-solid fa-link mr-1"></i> 동계어 (Family)</p>
-                        <p id="cardCognates" class="text-sm font-bold text-amber-100">동계어 설명</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="flex justify-center items-center space-x-8 px-6 pb-4">
-            <button onclick="prevCard()" class="w-16 h-16 rounded-full bg-gray-700 text-white flex justify-center items-center active:bg-gray-600 hover:bg-gray-600 transition transform active:scale-90 shadow-xl border border-gray-600">
-                <i class="fa-solid fa-chevron-left text-2xl"></i>
-            </button>
-            <button onclick="nextCard()" class="w-16 h-16 rounded-full bg-teal-500 text-white flex justify-center items-center active:bg-teal-400 hover:bg-teal-400 transition transform active:scale-90 shadow-[0_0_20px_rgba(20,184,166,0.4)]">
-                <i class="fa-solid fa-chevron-right text-2xl"></i>
-            </button>
-        </div>
+    <!-- Sub Info & Timer -->
+    <div class="sub-info-bar">
+      <span id="subInfoText">Day 01 — 어원·다의어 퍼즐</span>
+      <span id="timerTag" class="timer-tag">⏱ 00:00</span>
     </div>
-</div>
 
-<script>
-    const db = {
-        // ==========================================
-        // 13강: 쇼핑, 소비, 상업 (50단어)
-        // ==========================================
-        13: [
-            // [상업과 판매]
-            { word: "merchandise", meaning: "상품", root: "merc(장사하다) + andise → 여러 상인들이 시장에 모여 왁자지껄하게 사고파는 모든 '상품'들을 통틀어 이르는 말.", cognates: "merchant(상인), commerce(상업)", group: "1. 상업과 판매 (-merc-, -tail-)" },
-            { word: "merchandiser", meaning: "판매자", root: "merc(장사하다) + er → 단순히 물건을 넘기는 사람이 아니라, 상품(merchandise)을 기획하고 유통하여 '판매하는 사람'.", cognates: "merchandise(상품)", group: "1. 상업과 판매 (-merc-, -tail-)" },
-            { word: "retailer", meaning: "소매상", root: "re(다시) + tail(자르다) → 도매상에서 덩어리로 사 온 물건을 일반 소비자에게 조금씩 '다시 잘게 잘라서 파는' 소매상.", cognates: "detail(세부사항), tailor(재단사)", group: "1. 상업과 판매 (-merc-, -tail-)" },
-            { word: "wholesale", meaning: "도매", root: "whole(전체) + sale(판매) → 물건을 낱개로 쪼개지 않고 창고에 있는 '전체(whole)' 덩어리째로 한꺼번에 대량으로 파는 '도매'.", cognates: "whole(전체의)", group: "1. 상업과 판매 (-merc-, -tail-)" },
-            { word: "bargain sale", meaning: "염가 판매 (싼값으로 판매하는 것)", root: "bargain(흥정, 싼 물건) + sale → 상인과 손님이 치열하게 가격을 깎고 흥정하여 아주 '싸게 파는(sale)' 행사.", cognates: "bargain(흥정하다)", group: "1. 상업과 판매 (-merc-, -tail-)" },
-            { word: "sales slip", meaning: "영수증", root: "sale(판매) + slip(종이조각) → 물건을 판매한(sale) 내역이 길쭉하고 얇게 찢어진 '종이조각(slip)'에 인쇄되어 나오는 '영수증'.", cognates: "slippers(슬리퍼)", group: "1. 상업과 판매 (-merc-, -tail-)" },
+    <!-- 2-Stage Hint Banner -->
+    <div id="hintBanner" class="hint-banner"></div>
 
-            // [구매와 가치]
-            { word: "buy", meaning: "사다", root: "고대 영어 bycgan(돈을 내고 얻다) → 물건을 돈을 지불하고 나의 소유로 만드는 가장 기본적인 행위.", cognates: "buyer(구매자)", group: "2. 구매와 가치 (-pur-, -val-)" },
-            { word: "purchaser", meaning: "구매자", root: "pur(앞으로) + chase(쫓다) + er → 원하는 물건을 얻기 위해 돈을 들고 앞으로 맹렬히 '쫓아가서 쟁취하는 사람(구매자)'.", cognates: "purchase(구매), chase(추격하다)", group: "2. 구매와 가치 (-pur-, -val-)" },
-            { word: "make a purchase of", meaning: "~을 구입하다", root: "purchase(구입)를 make(하다) → 단순히 'buy'보다 더 격식을 갖춰 중요한 물건을 '구입하는 행동을 취하다'.", cognates: "purchase(구매하다)", group: "2. 구매와 가치 (-pur-, -val-)" },
-            { word: "valuable", meaning: "가치가 있는, 값비싼", root: "val(강하다, 가치) + uable → 흔해서 쓸모없는 것이 아니라, 내게 아주 강력한(val) 힘과 쓸모를 지녀 '값비싸고 가치 있는'.", cognates: "value(가치), evaluate(평가하다)", group: "2. 구매와 가치 (-pur-, -val-)" },
-            { word: "at a reasonable price", meaning: "적당한 가격에", root: "reason(이성, 계산) + able → 터무니없이 비싼 것이 아니라, 머리로 이성적으로 '계산했을 때' 딱 납득이 가는 '적당한 가격'.", cognates: "rational(합리적인), reason(이유)", group: "2. 구매와 가치 (-pur-, -val-)" },
-            { word: "reason", meaning: "이유, 이치", root: "라틴어 reri(계산하다, 생각하다) → 왜 그런 일이 일어났는지 머릿속으로 '계산하고 따져보아' 나오는 타당한 '이치나 이유'.", cognates: "rate(비율)", group: "2. 구매와 가치 (-pur-, -val-)" },
+    <!-- Solved Banners Stack -->
+    <section id="solvedStack" class="solved-stack" aria-live="polite"></section>
 
-            // [품질과 속성]
-            { word: "quality", meaning: "질", root: "qual(어떤 종류의, 성질) + ity → 물건이 단순히 양이 많은지가 아니라, 얼마나 훌륭한 '성질과 본바탕'을 가지고 있는지 나타내는 '질'.", cognates: "qualify(자격을 주다)", group: "3. 품질과 속성 (-qual-, -tend-)" },
-            { word: "quality time", meaning: "양질의 시간", root: "quality(질 좋은) + time(시간) → 그저 흘려보내는 시간이 아니라, 가족이나 소중한 사람과 온전히 집중해서 보내는 '가치 있는 시간'.", cognates: "quality(질)", group: "3. 품질과 속성 (-qual-, -tend-)" },
-            { word: "qualify", meaning: "~에게 자격을 주다", root: "qual(성질) + fy(만들다) → 어떤 직업이나 대회에 나갈 수 있는 충분한 성질과 요건을 '갖추어 만들어주다(자격을 주다)'.", cognates: "qualification(자격)", group: "3. 품질과 속성 (-qual-, -tend-)" },
-            { word: "characteristic", meaning: "특성", root: "character(새겨진 자국) + istic → 찰흙에 도장이 꾹 찍히듯, 어떤 사람이나 사물에 깊게 새겨져서 남과 구분되는 고유한 '특성'.", cognates: "character(특징, 성격)", group: "3. 품질과 속성 (-qual-, -tend-)" },
-            { word: "tendency", meaning: "경향, 흐름", root: "tend(뻗다, 향하다) + ency → 나뭇가지가 햇빛을 향해 뻗어가듯, 사람들의 마음이나 유행이 특정한 방향으로 자꾸 '기울고 뻗어가는 흐름'.", cognates: "extend(연장하다), tend(경향이 있다)", group: "3. 품질과 속성 (-qual-, -tend-)" },
-            { word: "trendy", meaning: "최신 유행의", root: "trend(방향, 흐름) + y → 물이 빙글빙글 도는 방향처럼 대중들의 취향이 몰려가는 거대한 흐름(trend)을 발 빠르게 따라가는.", cognates: "trend(추세)", group: "3. 품질과 속성 (-qual-, -tend-)" },
-            { word: "fashion, vogue", meaning: "유행", root: "fac(만들다) / vag(떠돌다) → 사람들이 새롭게 '만들어낸' 스타일(fashion)이나, 정착하지 않고 일시적으로 '떠도는(vag)' 유행(vogue).", cognates: "factory(공장), vague(모호한)", group: "3. 품질과 속성 (-qual-, -tend-)" },
+    <!-- 4x4 Word Tile Grid -->
+    <section id="boardGrid" class="board-grid" aria-label="16개 단어 보드"></section>
 
-            // [사치와 보증]
-            { word: "luxury", meaning: "사치품", root: "lux(과도함, 삐뚤어짐) + ury → 꼭 필요한 수준을 넘어서서, 돈을 과도하게 쓰고 번쩍이는 것으로 치장하는 '사치'.", cognates: "deluxe(호화로운)", group: "4. 사치와 보증 (-lux-, -sure-)" },
-            { word: "luxurious", meaning: "사치스러운", root: "lux(과도함) + urious → 눈이 부실 정도로 금이나 보석으로 치장되어 평범함을 넘어선 '사치스럽고 호화로운' 상태.", cognates: "luxury(사치)", group: "4. 사치와 보증 (-lux-, -sure-)" },
-            { word: "extravagance", meaning: "호화, 사치(품)", root: "extra(밖으로) + vag(떠돌다) + ance → 정해진 예산의 울타리 '밖으로' 벗어나서 돈을 펑펑 쓰며 '떠도는' 지나친 낭비와 '사치'.", cognates: "vagabond(방랑자)", group: "4. 사치와 보증 (-lux-, -sure-)" },
-            { word: "ensure", meaning: "보증하다", root: "en(~로 만들다) + sure(확실한) → 혹시 고장 나면 어쩌나 하는 의심을 없애고, 마음을 아주 '확실하게 만들어 주다(보증하다)'.", cognates: "assure(장담하다)", group: "4. 사치와 보증 (-lux-, -sure-)" },
-            { word: "warranty", meaning: "보증(서)", root: "war(지켜보다, 보호하다) → 제품이 망가지지 않도록 회사가 끝까지 책임지고 '지켜봐 주겠다'고 약속하는 증서.", cognates: "guard(경호원), ward(병동)", group: "4. 사치와 보증 (-lux-, -sure-)" },
-            { word: "money-back guarantee", meaning: "환불 보증", root: "guarantee(보호하다) → 물건이 마음에 안 들면 돈(money)을 그대로 돌려주겠다(back)고 강력하게 방패처럼 '보호하고 약속'하는 것.", cognates: "guarantor(보증인)", group: "4. 사치와 보증 (-lux-, -sure-)" },
+    <!-- End-of-Game Action Buttons -->
+    <div id="endActions" class="end-actions">
+      <button id="btnViewRes" class="end-btn end-btn-primary" type="button">📊 결과 &amp; 해설 보기</button>
+      <button id="btnRetryEnd" class="end-btn end-btn-outline" type="button">↺ 다시 도전</button>
+    </div>
 
-            // [수량과 포함]
-            { word: "amount", meaning: "양", root: "ad(~에) + mount(오르다, 산) → 물건이나 돈이 계속 더해져서 거대한 '산(mountain)처럼 높이 쌓여 올라간' 전체의 '양'.", cognates: "mountain(산)", group: "5. 수량과 포함 (-quant-, -clud-)" },
-            { word: "sum", meaning: "합계, 전체", root: "summa(가장 높은 곳, 꼭대기) → 숫자들을 모두 더해서 피라미드의 '가장 꼭대기(최종 결과)'에 도달한 '합계'.", cognates: "summary(요약), summit(정상)", group: "5. 수량과 포함 (-quant-, -clud-)" },
-            { word: "quantity", meaning: "양", root: "quant(얼마나 많은) + ity → 질(quality)이 아니라, 숫자로 셀 수 있거나 부피로 잴 수 있는 '얼마나 많은가'의 크기.", cognates: "quantify(양을 재다)", group: "5. 수량과 포함 (-quant-, -clud-)" },
-            { word: "quantify", meaning: "양을 측정하다", root: "quant(얼마나 많은) + fy(만들다) → 눈에 보이지 않는 감정이나 가치를, 정확한 숫자로 세어서 '양으로 만들어 내다(측정하다)'.", cognates: "quantity(수량)", group: "5. 수량과 포함 (-quant-, -clud-)" },
-            { word: "reduction", meaning: "축소, 삭감", root: "re(뒤로) + duc(이끌다) + tion → 가격이나 크기를 예전처럼 앞으로 밀고 나가지 않고, '뒤로 끌어내려' 줄이는 '축소'.", cognates: "reduce(줄이다), produce(생산하다)", group: "5. 수량과 포함 (-quant-, -clud-)" },
-            { word: "include", meaning: "포함하다", root: "in(안에) + clud(가두다) → 어떤 사람이나 물건을 우리 무리의 울타리 '안으로' 집어넣어 문을 '닫아버리는(포함하다)' 것.", cognates: "conclude(결론짓다)", group: "5. 수량과 포함 (-quant-, -clud-)" },
-            { word: "exclude, omit", meaning: "~을 빠뜨리다, 생략하다", root: "ex(밖으로)+clud(가두다) / ob(멀리)+mit(보내다) → 무리 '밖으로' 쫓아내어 문을 닫거나, '멀리 던져버려' 명단에서 완전히 '빠뜨리다'.", cognates: "emit(방출하다)", group: "5. 수량과 포함 (-quant-, -clud-)" },
-            { word: "part", meaning: "일부", root: "part(나누다) → 전체 사과를 칼로 여러 조각으로 '나누었을 때', 그중 한 조각에 해당하는 '부분이나 일부'.", cognates: "particle(입자)", group: "5. 수량과 포함 (-quant-, -clud-)" },
-            { word: "partial", meaning: "일부의", root: "part(부분) + ial → 100% 완전한 것이 아니라, 전체 중에서 쪼개진 일'부분'만 해당하여 덜 끝난.", cognates: "partially(부분적으로)", group: "5. 수량과 포함 (-quant-, -clud-)" },
+    <!-- Mistakes Remaining Dots -->
+    <div id="statusRow" class="status-row">
+      <span>남은 기회:</span>
+      <div id="dotsWrap" class="dots-wrap"></div>
+    </div>
 
-            // [상태와 감정 (기타)]
-            { word: "essential", meaning: "필수품", root: "ess(존재하다) + ential → 그것이 없으면 아예 '존재(생존)할 수 없을' 정도로 살아가는 데 절대적으로 필요한 '필수품'.", cognates: "essence(본질), present(존재하는)", group: "6. 요구와 상태 (기타)" },
-            { word: "necessary", meaning: "필수적인", root: "ne(아닌) + cess(물러나다) → 더 이상 뒤로 '물러서거나 타협할 수 없이' 반드시 거쳐야만 하는 '필수적인' 것.", cognates: "access(접근), success(성공)", group: "6. 요구와 상태 (기타)" },
-            { word: "demand", meaning: "요구하다", root: "de(완전히) + mand(명령하다) → 부탁이 아니라, 권리를 내세워 '완전히 맡겨달라고 강력하게 명령하며 요구하다'.", cognates: "command(명령하다)", group: "6. 요구와 상태 (기타)" },
-            { word: "satisfactory", meaning: "만족스러운", root: "sat(충분한) + isfactory → 텅 비어있던 배나 마음을 꽉 차게 '충분히' 채워주어 기분이 좋아지는.", cognates: "satisfy(만족시키다)", group: "6. 요구와 상태 (기타)" },
-            { word: "satisfaction", meaning: "만족", root: "sat(충분한) + isfaction → 더 이상 바랄 것이 없을 만큼 기대치가 '충분히 꽉 찬' 상태.", cognates: "saturate(흠뻑 적시다)", group: "6. 요구와 상태 (기타)" },
-            { word: "dissatisfy", meaning: "불만을 느끼게 하다", root: "dis(부정) + satisfy(만족하다) → 기대했던 것만큼 충분하게 채워주지 '못해서' 몹시 실망하고 '불만을 느끼게 하다'.", cognates: "satisfy(만족시키다)", group: "6. 요구와 상태 (기타)" },
-            { word: "unsteady", meaning: "불안정한", root: "un(부정) + steady(stand:서다) → 바닥에 튼튼하게 두 발로 '서 있지' 못하고, 바람에 흔들리듯 몹시 '불안정한'.", cognates: "steady(꾸준한), stand(서다)", group: "6. 요구와 상태 (기타)" },
-            { word: "label", meaning: "꼬리표", root: "라틴어 labellum(작은 조각) → 옷이나 가방에 실로 꿰매어 달아놓은 '작은 헝겊 조각'에서 유래한 '꼬리표'.", cognates: "lapel(옷깃)", group: "6. 요구와 상태 (기타)" },
-            { word: "tag", meaning: "꼬리표, 상표", root: "tag(매달린 끝부분) → 물건의 맨 끝에 덜렁덜렁 매달려 있어서 가격이나 이름을 알려주는 '꼬리표'.", cognates: "tack(압정)", group: "6. 요구와 상태 (기타)" },
-            { word: "price tag", meaning: "가격표", root: "price(가격) + tag(꼬리표) → 상품에 실로 매달린 채 얼마인지 알려주는 직사각형의 '가격표'.", cognates: "price, tag", group: "6. 요구와 상태 (기타)" },
-            { word: "unwrap", meaning: "포장을 풀다", root: "un(반대) + wrap(싸다) → 예쁘게 종이로 '감싸 둔(wrap)' 것을 정반대로 찢거나 벗겨내어 내용물을 꺼내다.", cognates: "wrap(포장하다)", group: "6. 요구와 상태 (기타)" },
-            { word: "in exchange for", meaning: "~와 교환으로", root: "ex(밖으로) + change(바꾸다) → 내가 가진 것을 '밖으로' 내어주고, 대신 남의 것을 받아 서로 자리를 '바꾸는' 조건으로.", cognates: "exchange(교환하다)", group: "6. 요구와 상태 (기타)" },
-            { word: "goods", meaning: "상품", root: "good(좋은 것) + s → 사람들에게 쓸모있고 '좋은 가치'를 지닌 것들을 복수형으로 묶어 시장에서 파는 '상품'이라 부름.", cognates: "good(좋은)", group: "6. 요구와 상태 (기타)" },
-            { word: "insertion", meaning: "주입, 삽입", root: "in(안에) + sert(넣다, 묶다) → 글자나 물건을 틈새 '안으로' 꾹 찔러 넣어 결합시키는 '삽입'.", cognates: "insert(삽입하다), assert(주장하다)", group: "6. 요구와 상태 (기타)" },
-            { word: "receive", meaning: "받다", root: "re(다시) + ceiv(잡다) → 남이 던져주거나 보낸 물건을 내 손으로 뻗어 '다시 잡아채는(받는)' 행위.", cognates: "receipt(영수증), accept(받아들이다)", group: "6. 요구와 상태 (기타)" },
-            { word: "meet", meaning: "(조건을) 충족시키다", root: "고대영어 metan(만나다) → 사람을 만나는 것을 넘어, 요구하는 기준이나 조건 선에 딱 맞게 '가서 닿다(충족하다)'.", cognates: "meeting(회의)", group: "6. 요구와 상태 (기타)" }
-        ],
+    <!-- Gameplay Controls -->
+    <div id="controlsRow" class="controls-row">
+      <button id="btnShuffle" class="ctrl-btn" type="button">섞기</button>
+      <button id="btnDeselect" class="ctrl-btn" type="button" disabled>선택 해제</button>
+      <button id="btnHint" class="ctrl-btn hint-btn" type="button">💡 힌트</button>
+      <button id="btnSubmit" class="ctrl-btn submit-btn" type="button" disabled>제출</button>
+    </div>
 
-        // ==========================================
-        // 14강: 스포츠, 경쟁, 태도 (34단어)
-        // ==========================================
-        14: [
-            // [경쟁과 대립]
-            { word: "competition", meaning: "경쟁, 대회", root: "com(함께) + pet(구하다) + ition → 여러 사람이 하나의 메달을 차지하기 위해 '함께 달려들며 구하고 쟁취하려는' 치열한 대회.", cognates: "compete(경쟁하다), petition(청원)", group: "1. 경쟁과 대립 (-pet-, -pon-)" },
-            { word: "competitive", meaning: "경쟁적인", root: "com(함께) + pet(구하다) + itive → 남에게 지지 않으려고 수단과 방법을 가리지 않고 함께 투쟁적으로 '구하고 덤벼드는'.", cognates: "competitor(경쟁자)", group: "1. 경쟁과 대립 (-pet-, -pon-)" },
-            { word: "competitor, opponent", meaning: "경쟁자, 경쟁 상대", root: "ob(반대로, 마주보고) + pon(놓다) → 경기장에서 나와 같은 편이 아니라, 나를 '마주보고 반대편에 놓여(서)' 있는 적.", cognates: "postpone(연기하다)", group: "1. 경쟁과 대립 (-pet-, -pon-)" },
-            { word: "rival, competitor", meaning: "적수, 반대자", root: "riv(강, 시내) → 옛날에 같은 강(river)을 사이에 두고 물을 차지하기 위해 으르렁거리며 싸우던 이웃 마을 사람들(적수).", cognates: "river(강)", group: "1. 경쟁과 대립 (-pet-, -pon-)" },
-            { word: "oppose", meaning: "반대하다", root: "ob(반대로) + pos(두다) → 상대방의 의견에 찬성하지 않고, 아주 정반대 위치에 내 몸을 '두고' 굳건히 대항하다.", cognates: "opposite(반대의), position(위치)", group: "1. 경쟁과 대립 (-pet-, -pon-)" },
-            { word: "game, competition", meaning: "경기", root: "game(사람들이 모여 하는 놀이) → 혼자 노는 것이 아니라, 여러 사람이 모여 규칙을 정해두고 실력을 겨루는 놀이나 '경기'.", cognates: "gamer(게이머)", group: "1. 경쟁과 대립 (-pet-, -pon-)" },
-            
-            // [스포츠와 챔피언]
-            { word: "athlete", meaning: "운동선수", root: "athl(상, 경기) + ete → 고대 그리스에서 올림픽에 나가 메달과 '상'을 타기 위해 피땀 흘려 훈련하는 '선수'.", cognates: "athletic(운동의), triathlon(철인3종)", group: "2. 스포츠와 참여 (-athl-, -part-)" },
-            { word: "championship", meaning: "선수권; (pl.) 선수권 대회", root: "champ(싸우는 자) + ship → 수많은 도전자들을 물리치고 최고의 전사(챔피언)가 될 수 있는 자격을 다루는 '대회'.", cognates: "champion(챔피언)", group: "2. 스포츠와 참여 (-athl-, -part-)" },
-            { word: "champ, winner", meaning: "챔피언, 우승자", root: "champ(전투) / win(이기다) → 치열한 전투(경기) 끝에 마지막까지 살아남아 승리를 거머쥔 사람.", cognates: "champion", group: "2. 스포츠와 참여 (-athl-, -part-)" },
-            { word: "tourney", meaning: "토너먼트에 참가하다", root: "torn(돌다) → 중세 시대 기사들이 말을 타고 경기장을 빙빙 '돌며' 서로 창으로 찌르던 마상 시합에서 유래.", cognates: "turn(돌다), tournament(토너먼트)", group: "2. 스포츠와 참여 (-athl-, -part-)" },
-            { word: "extreme sports", meaning: "극한 스포츠", root: "extr(밖의, 끝의) + sports → 평범한 안전선을 '넘어서 밖으로' 나가, 목숨을 걸고 스피드와 위험을 즐기는 스포츠.", cognates: "extreme(극한)", group: "2. 스포츠와 참여 (-athl-, -part-)" },
-            { word: "take part in", meaning: "참여하다, 참가하다", root: "part(몫, 역할)를 취하다(take) → 방관자로 구경만 하는 게 아니라, 경기장 안에 들어가 나만의 '역할(부분)을 맡는' 것.", cognates: "participate(참여하다)", group: "2. 스포츠와 참여 (-athl-, -part-)" },
-            { word: "participation", meaning: "참가", root: "part(부분) + cip(잡다) + ation → 행사의 일'부분'을 내 손으로 꽉 '잡고' 직접 속으로 뛰어들어 활동하는 '참가'.", cognates: "capture(포획하다)", group: "2. 스포츠와 참여 (-athl-, -part-)" },
+    <!-- Footer -->
+    <footer class="footer-utils">
+      <span>🟨 쉬움 · 🟩 보통 · 🟦 어려움 · 🟪 킬러</span>
+      <button id="btnResetDay" class="reset-btn" type="button">현재 퍼즐 초기화</button>
+    </footer>
+  </main>
 
-            // [규칙과 공정성]
-            { word: "fair play", meaning: "정정당당한 경기 태도", root: "fair(아름다운, 흠없는) + play → 심판 몰래 반칙을 하는 더러운 플레이가 아니라, 흠집 하나 없이 '아름답고 깨끗한' 경기 태도.", cognates: "fairness(공평함)", group: "3. 규칙과 공정성 (-fair-, -poen-)" },
-            { word: "fairness", meaning: "공평함", root: "fair(공평한) + ness → 누구 하나 억울한 사람 없이 똑같은 규칙을 적용받아 차별이 없는 깨끗한 상태.", cognates: "fairly(공정하게)", group: "3. 규칙과 공정성 (-fair-, -poen-)" },
-            { word: "unfair", meaning: "불공평한", root: "un(부정) + fair(공평한) → 뇌물을 받거나 한쪽 편만 유리하게 봐주어서 전혀 '공평하지 못한' 상태.", cognates: "fair(공평한)", group: "3. 규칙과 공정성 (-fair-, -poen-)" },
-            { word: "foully", meaning: "부정하게", root: "foul(썩은, 더러운) + ly → 썩은 냄새가 날 정도로 비열하게 반칙을 쓰며 정정당당하지 못하고 '더럽게' 경기하는 모습.", cognates: "foul(반칙)", group: "3. 규칙과 공정성 (-fair-, -poen-)" },
-            { word: "penal", meaning: "처벌의, 형벌의", root: "poen(벌, 고통) + al → 경기 규칙을 어겼을 때 옐로카드나 벌금을 주어 쓰라린 '고통'을 느끼게 하는 '처벌의'.", cognates: "penalty(형벌), punish(처벌하다)", group: "3. 규칙과 공정성 (-fair-, -poen-)" },
-            { word: "cancel", meaning: "~을 취소하다, 철회하다", root: "cancelli(격자 무늬) → 종이에 적힌 경기 일정을 펜으로 엑스(X)자 격자무늬를 쫙쫙 그어 지워버리며 '취소하다'.", cognates: "cancellation(취소)", group: "3. 규칙과 공정성 (-fair-, -poen-)" },
+  <!-- =========================================================================
+       RESULTS MODAL
+       ========================================================================= -->
+  <div id="resultsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="resModalTitle" class="modal-title">퍼즐 결과 리포트</h2>
+        <button id="closeResModal" class="modal-close" type="button" aria-label="닫기">×</button>
+      </div>
+      <div id="resModalBody"></div>
+    </div>
+  </div>
 
-            // [감정과 태도]
-            { word: "clap", meaning: "박수 치다", root: "의성어 → 두 손바닥이 세게 부딪히며 '짝짝(clap)' 하고 경쾌한 소리를 내는 모습에서 유래.", cognates: "clapper(박수치는 사람)", group: "4. 감정과 태도 (-cour-, -plaud-)" },
-            { word: "applause", meaning: "박수갈채", root: "ad(~를 향해) + plaud(손뼉치다) → 훌륭한 선수를 향해(ad) 관중들이 한꺼번에 우레와 같이 '손뼉을 치며' 환호하는 것.", cognates: "explode(폭발하다), plausible(그럴듯한)", group: "4. 감정과 태도 (-cour-, -plaud-)" },
-            { word: "encouragement", meaning: "격려", root: "en(주다) + cour(심장, 용기) → 두려워하는 선수의 가슴 속에 불타오르는 '심장(용기)을 불어넣어 주어' 힘을 내게 하는 '격려'.", cognates: "courage(용기), core(핵심)", group: "4. 감정과 태도 (-cour-, -plaud-)" },
-            { word: "discourage", meaning: "낙담시키다", root: "dis(빼앗다) + cour(심장, 용기) → 뼈아픈 패배로 인해 가슴 속에서 뜨거운 심장(용기)이 '쑥 빠져나가게' 만들어 기운을 잃게 하다.", cognates: "encourage(격려하다)", group: "4. 감정과 태도 (-cour-, -plaud-)" },
+  <!-- =========================================================================
+       REVIEW VAULT MODAL (📖 생존 어원장)
+       ========================================================================= -->
+  <div id="vaultModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="vaultModalTitle" class="modal-title">📖 생존 어원장 (Season 1+2 · 336어)</h2>
+        <button id="closeVaultModal" class="modal-close" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vault-controls">
+        <div class="vault-top-row">
+          <div id="vaultFilters" class="filter-pills">
+            <button type="button" class="f-pill active" data-filter="all">전체</button>
+            <button type="button" class="f-pill" data-filter="어근">🟨🟩 어근·동계어</button>
+            <button type="button" class="f-pill" data-filter="다의어">🟦 평가원 다의어</button>
+            <button type="button" class="f-pill" data-filter="킬러">🟪 킬러·학문</button>
+          </div>
+          <label class="teacher-toggle">
+            <input type="checkbox" id="chkTeacherAll" />
+            <span>교사용 전체 336어 열람</span>
+          </label>
+        </div>
+        <input id="vaultSearch" class="vault-search" type="text" placeholder="영단어, 한글 뜻, 어근 검색 (예: currency, -spec-, 반증)..." />
+      </div>
+      <div id="vaultList" class="vault-list"></div>
+      <div class="vault-footer">
+        <span>총 21일 · 84그룹 · 336어 통합 저장</span>
+        <button id="btnResetAllStore" class="reset-btn" type="button">학습 기록 초기화</button>
+      </div>
+    </div>
+  </div>
 
-            // [기타 상태와 행동]
-            { word: "amateurish", meaning: "미숙한", root: "amat(사랑하다) + eurish → 돈을 벌기 위한 직업이 아니라, 그저 좋아서 '사랑하는 마음으로' 취미 삼아 하기에 아직은 '미숙한'.", cognates: "amateur(아마추어), amorous(호색적인)", group: "5. 상태와 행동 (기타)" },
-            { word: "professional", meaning: "전문가의", root: "pro(앞에서) + fess(말하다) → 대중들 '앞에' 당당히 나서서 내 직업이라고 '공언할 수 있을' 만큼 실력을 갖춘 '전문가'.", cognates: "profess(공언하다), confess(고백하다)", group: "5. 상태와 행동 (기타)" },
-            { word: "outstand", meaning: "눈에 띄다", root: "out(밖으로) + stand(서다) → 무리 속에 숨어있지 않고, 실력이 너무 압도적이라 무리 '밖으로 튀어나와 서 있어서' 확 '눈에 띄다'.", cognates: "outstanding(뛰어난)", group: "5. 상태와 행동 (기타)" },
-            { word: "hobby", meaning: "취미, 오락", root: "hobbyhorse(조그만 장난감 말) → 옛날 아이들이 빗자루 같은 장난감 말(hobby)을 타며 즐겁게 놀던 것에서 유래한 '취미'.", cognates: "-", group: "5. 상태와 행동 (기타)" },
-            { word: "service", meaning: "봉사, 서비스", root: "serv(노예, 섬기다) → 옛날 하인이 주인을 깍듯하게 '섬기던' 것처럼, 손님을 왕처럼 대하며 편의를 제공하는 '서비스'.", cognates: "servant(하인), preserve(보존하다)", group: "5. 상태와 행동 (기타)" },
-            { word: "able", meaning: "할 수 있는", root: "라틴어 habilis(다루기 쉬운, 능숙한) → 어떤 도구나 기술을 내 손발처럼 능숙하게 척척 다룰 수 있어서 무엇이든 '할 수 있는'.", cognates: "ability(능력)", group: "5. 상태와 행동 (기타)" },
-            { word: "slide", meaning: "미끄러짐", root: "고대영어 slidan(부드럽게 나아가다) → 얼음판이나 미끄럼틀 위에서 마찰 없이 주욱 부드럽게 '미끄러지며' 나아가는 행위.", cognates: "sled(썰매)", group: "5. 상태와 행동 (기타)" },
-            { word: "indoor", meaning: "실내의, 집 안의", root: "in(안에) + door(문) → 춥거나 비가 오는 문밖이 아니라, 지붕과 '문 안쪽'의 안전한 실내에서 진행되는 경기.", cognates: "outdoor(야외의)", group: "5. 상태와 행동 (기타)" },
-            { word: "ranking", meaning: "순위", root: "rank(줄, 열) → 군대에서 병사들을 계급에 따라 앞뒤로 쫙 '줄(rank)을 세우듯', 선수들을 성적순으로 나열한 '순위'.", cognates: "rank(계급)", group: "5. 상태와 행동 (기타)" },
-            { word: "be held", meaning: "개최되다, 열리다", root: "hold(열다, 쥐다)의 수동태 → 누군가가 권한을 쥐고(hold) 사람들을 모아서 거대한 대회가 공식적으로 '개최되다'.", cognates: "hold(잡다)", group: "5. 상태와 행동 (기타)" },
-            { word: "extremely", meaning: "극도로, 매우", root: "extr(끝) + emely → 평범한 중간 지점이 아니라, 더 이상 갈 곳이 없는 가장자리 '끝(extreme)'까지 닿을 정도로 '매우'.", cognates: "extreme(극한의)", group: "5. 상태와 행동 (기타)" }
-        ],
+  <!-- =========================================================================
+       HOW TO PLAY MODAL (❓ 규칙)
+       ========================================================================= -->
+  <div id="rulesModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="rulesModalTitle" class="modal-title">❓ LINK Connections 플레이 규칙</h2>
+        <button id="closeRulesModal" class="modal-close" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="rule-list">
+        <div class="rule-item">
+          <strong>1. 공통 연결고리 4개씩 4그룹 찾기</strong><br />
+          16개의 영단어에서 공통 어근(LINK)이나 평가원 학술 다의어·킬러 개념으로 묶이는 4개 단어를 선택해 <strong>제출</strong>하세요.
+        </div>
+        <div class="rule-item">
+          <strong>2. 4단계 난이도 티어</strong><br />
+          🟨 쉬움 (핵심 어근) → 🟩 보통 (LINK 동계어) → 🟦 어려움 (평가원 다의어) → 🟪 킬러 (극성 반전·학문·보물 동계어)
+        </div>
+        <div class="rule-item">
+          <strong>3. 기회 4번 &amp; One Away!</strong><br />
+          실수는 최대 4번까지 허용됩니다. 3개가 맞고 1개만 틀리면 <strong>🔥 1개만 달라요!</strong> 알림이 뜹니다. 이미 시도한 조합은 기회가 차감되지 않습니다.
+        </div>
+        <div class="rule-item">
+          <strong>4. 🎲 무한 믹스 &amp; 📖 생존 어원장</strong><br />
+          <strong>무한 믹스</strong>에서는 Day 01~21의 4개 티어에서 16개의 중복 없는 단어를 매번 새로 뽑아 연승에 도전할 수 있으며, 해금된 모든 어휘는 <strong>생존 어원장</strong>에 자동 저장됩니다.
+        </div>
+      </div>
+    </div>
+  </div>
 
-        // ==========================================
-        // 15강: 여행, 교통, 숙박 (26단어)
-        // ==========================================
-        15: [
-            // [운송과 수단]
-            { word: "conveyance (탈것)", meaning: "탈것, 운송 수단", root: "con(함께) + vey(길) → 짐이나 여러 사람을 '같은 길(vey)'을 따라 나란히 이동시켜 주는 마차나 자동차 같은 '탈것'.", cognates: "convey(전달하다)", group: "1. 운송과 이동 (-vey-, -port-)" },
-            { word: "conveyance (운반)", meaning: "운반, 탈것", root: "con(함께) + vey(길) → 공장에서 만들어진 수많은 화물들을 길을 따라 한꺼번에 '함께 실어나르는' 행위인 '운반'.", cognates: "convey(나르다)", group: "1. 운송과 이동 (-vey-, -port-)" },
-            { word: "convey", meaning: "운반하다", root: "con(함께) + vey(길) → 소중한 물건이나 마음속 깊은 진심을 끊기지 않고 하나의 길로 이어지듯 무사히 '전달하고 운반하다'.", cognates: "convoy(호송하다)", group: "1. 운송과 이동 (-vey-, -port-)" },
-            { word: "transport", meaning: "(물건·승객 등을) 나르다", root: "trans(가로질러) + port(나르다) → 화물을 배나 비행기에 싣고 넓은 바다나 국경을 '가로질러서' 반대편으로 '나르다'.", cognates: "export(수출하다), import(수입하다)", group: "1. 운송과 이동 (-vey-, -port-)" },
-            { word: "transportation", meaning: "운송, 운송 수단", root: "trans(가로질러) + port(나르다) + ation → 사람이나 물건을 공간을 뛰어넘어 이동시키는 전체적인 시스템이나 기차, 버스 같은 '수단'.", cognates: "portable(휴대용의)", group: "1. 운송과 이동 (-vey-, -port-)" },
-            { word: "subway", meaning: "(美) 지하철", root: "sub(아래) + way(길) → 복잡한 땅 위가 아니라, 컴컴한 땅 '아래'로 터널을 뚫어 닦아 놓은 쇠'길(way)' 위를 달리는 열차.", cognates: "submarine(잠수함), substitute(대체하다)", group: "1. 운송과 이동 (-vey-, -port-)" },
+  <script>
+    /* =========================================================================
+       1. COMPLETE 21-DAY DATASET (DAY 01 ~ DAY 21 · 84 GROUPS · 336 WORDS)
+       ========================================================================= */
+    const TIER_META = [
+      { cls: 't0', emoji: '🟨', label: '쉬움' },
+      { cls: 't1', emoji: '🟩', label: '보통' },
+      { cls: 't2', emoji: '🟦', label: '어려움' },
+      { cls: 't3', emoji: '🟪', label: '킬러' }
+    ];
 
-            // [숙박과 장소]
-            { word: "accommodation", meaning: "수용, 숙박", root: "ac(~쪽으로) + com(함께) + mod(맞추다) → 피곤한 여행객의 요구에 딱 '맞춰서' 편히 쉴 수 있는 공간을 '함께' 제공해 주는 '숙박시설'.", cognates: "accommodate(수용하다), mode(방식)", group: "2. 숙박과 장소 (-mod-, -loc-)" },
-            { word: "location", meaning: "위치", root: "loc(장소) + ation → 지구본 위에서 특정한 호텔이나 관광지가 어디쯤에 점을 찍고 자리 잡고 있는지 나타내는 '장소나 위치'.", cognates: "local(지역의), allocate(할당하다)", group: "2. 숙박과 장소 (-mod-, -loc-)" },
-            { word: "hut", meaning: "오두막", root: "고대 게르만어(숨기다, 은신처) → 튼튼한 벽돌집이 아니라, 비바람을 피해 숲속에 나무로 대충 지어 몸을 숨기는 허름한 '오두막'.", cognates: "hide(숨다 - 연관어)", group: "2. 숙박과 장소 (-mod-, -loc-)" },
-            { word: "uptown", meaning: "주택 지구의", root: "up(위쪽) + town(마을) → 번잡하고 시끄러운 시내 중심(downtown)에서 벗어나, 언덕 '위쪽'에 위치한 조용하고 고급스러운 '주택가'.", cognates: "downtown(시내)", group: "2. 숙박과 장소 (-mod-, -loc-)" },
-            { word: "baggage claim", meaning: "(공항의) 수하물 찾는 곳", root: "bag(가방) + claim(외치다) → 비행기에서 내린 후, 컨베이어 벨트를 돌고 있는 수많은 짐 속에서 저건 내 가방이라고 '외치고(claim) 찾는' 곳.", cognates: "exclaim(외치다)", group: "2. 숙박과 장소 (-mod-, -loc-)" },
-            { word: "luggage", meaning: "(배·비행기 여행의) 수하물", root: "lug(무겁게 끌다) + age → 작은 핸드백이 아니라, 장기 여행을 위해 옷을 잔뜩 넣어 끙끙대며 '무겁게 질질 끌고 다녀야' 하는 큰 짐.", cognates: "lug(끌다)", group: "2. 숙박과 장소 (-mod-, -loc-)" },
+    // Helper to build compact group objects cleanly
+    const G = (tier, tag, category, hint, etymNote, kiceTip, wordPairs) => ({
+      tier, tag, category, hint, etymNote, kiceTip,
+      words: wordPairs.map(([w, k]) => ({ w, k }))
+    });
 
-            // [여행과 행동]
-            { word: "navigation", meaning: "항해", root: "nav(배) + ig(몰다) + ation → 나침반이나 별빛에 의지하여 망망대해에서 조심스럽게 '배를 몰고' 목적지를 찾아가는 기술이나 '항해'.", cognates: "navy(해군), navigate(길을 찾다)", group: "3. 여행과 관찰 (-nav-, -spect-)" },
-            { word: "voyage", meaning: "크루즈, 유람선 (여행)", root: "vi(길) → 짧은 소풍이 아니라, 거대한 유람선을 타고 바다 위주로 길(vi)을 개척하며 떠나는 길고 낭만적인 긴 '항해나 여행'.", cognates: "via(~을 경유하여), previous(이전의)", group: "3. 여행과 관찰 (-nav-, -spect-)" },
-            { word: "sightsee", meaning: "유람하다, 구경하다", root: "sight(시야, 명소) + see(보다) → 유명한 유적지나 멋진 풍경(sight)을 눈에 담기 위해 여기저기 돌아다니며 '구경하다(see)'.", cognates: "sight(시각)", group: "3. 여행과 관찰 (-nav-, -spect-)" },
-            { word: "spectacular", meaning: "장관인", root: "spect(보다) + acular → 눈을 뗄 수 없을 만큼 시선을 확 사로잡아, 평생 잊지 못할 정도로 스케일이 크고 멋진 '장관인' 풍경.", cognates: "spectator(관중), inspect(조사하다)", group: "3. 여행과 관찰 (-nav-, -spect-)" },
-            { word: "advice", meaning: "사례금을 주다", root: "ad(~를 향해) + vis(보다) → (어원적 파생) 서비스 제공자에게 감사의 마음으로 좋은 관점을 보여주며(충고/격려), 팁(사례금)을 주는 행위.", cognates: "advise(조언하다), vision(시야)", group: "3. 여행과 관찰 (-nav-, -spect-)" },
-            { word: "overseas", meaning: "해외로", root: "over(넘어서) + sea(바다) + s → 국경을 맞댄 옆 나라가 아니라, 넓고 깊은 바다를 비행기나 배로 훌쩍 '넘어가야만' 닿을 수 있는 '해외'.", cognates: "sea(바다)", group: "3. 여행과 관찰 (-nav-, -spect-)" },
-
-            // [출발과 도착]
-            { word: "departure", meaning: "출발", root: "de(떨어져) + part(나누다) + ure → 오랫동안 머물렀던 익숙한 장소에서 몸을 떼어내 '갈라져 떨어져' 나와 새로운 곳으로 첫발을 내딛는 '출발'.", cognates: "depart(출발하다), part(부분)", group: "4. 출발과 도착 (-part-, -rip-)" },
-            { word: "start", meaning: "출발하다", root: "고대영어(갑자기 움직이다) → 멈춰있던 기차나 발걸음이 첫 엔진을 켜고 놀란 듯 팍 하고 '갑자기 튀어 오르며 움직이기 시작하다'.", cognates: "startle(깜짝 놀라게 하다)", group: "4. 출발과 도착 (-part-, -rip-)" },
-            { word: "arrive", meaning: "도착하다", root: "ad(~에) + ripa(강기슭) → 거친 바다를 항해하던 배가 마침내 목적지의 안전한 '강기슭에 무사히 닿아' 정박하며 '도착하다'.", cognates: "river(강), rival(경쟁자)", group: "4. 출발과 도착 (-part-, -rip-)" },
-            { word: "check-in", meaning: "체크인", root: "check(대조하다) + in(안으로) → 호텔이나 공항에 들어가서(in) 예약 명단과 내 여권을 '대조하여(check)' 탑승/투숙 수속을 밟는 것.", cognates: "check(확인하다)", group: "4. 출발과 도착 (-part-, -rip-)" },
-            { word: "move", meaning: "이동하다, 옮기다", root: "mov(움직이다) → 고정되어 있던 몸이나 짐을 힘을 가해서 물리적으로 다른 장소로 '움직여서 옮기다'.", cognates: "movement(움직임), movie(영화)", group: "4. 출발과 도착 (-part-, -rip-)" },
-            { word: "rider", meaning: "타는 사람", root: "ride(타다) + er → 두 발로 걷지 않고 말이나 자전거, 기구 등의 등 위에 올라'타서' 조종하며 가는 사람.", cognates: "ride(타다)", group: "4. 출발과 도착 (-part-, -rip-)" },
-            { word: "in use", meaning: "사용되고 있는", root: "in(~상태에) + use(사용) → 비행기 화장실에 불이 들어와 있듯, 누군가가 점유하여 활발하게 '사용하고 있는' 상태.", cognates: "use(사용하다)", group: "4. 출발과 도착 (-part-, -rip-)" },
-            { word: "availability", meaning: "유용성", root: "a(~에) + vail(가치있다) + ability → 빈 방이나 빈 좌석이 남아 있어서, 내가 당장 돈을 내고 쓸모있게 '이용할 수 있는(가치 있는)' 능력이나 상태.", cognates: "avail(도움이 되다), valid(유효한)", group: "4. 출발과 도착 (-part-, -rip-)" }
+    const DAYS = [
+      {
+        day: 1,
+        groups: [
+          G(0, '어근', '어근 -spec(t)- (보다 · 관찰하다)',
+            "눈으로 '보다(spec/spect)'라는 공통 어근이 들어간 단어 4개",
+            'PIE *spek-(보다) → 라틴어 specere. 앞을 보면 전망(prospect), 뒤를 보면 회고(retrospect)!',
+            'in retrospect(돌이켜 보면)는 과거와 현재의 시점 대조 시그널로 평가원에 자주 출제됩니다.',
+            [['PROSPECT','전망, 가능성'], ['RETROSPECT','회고, 돌이켜 봄'], ['INSPECT','정밀 조사하다, 점검하다'], ['ASPECT','관점, 측면']]),
+          G(1, '어근', '어근 -duc(t)- (이끌다 · 유도하다)',
+            "'이끌다(duc/duct)'라는 LINK 동계어 어근을 공유하는 단어 4개",
+            'PIE *deuk-(이끌다) → 라틴어 ducere. 안으로 이끌면 유발(induce), 아래로 이끌면 연역(deduce)!',
+            'induce(유발하다)와 deduce(추론하다)는 과학·실험 지문 인과 관계 핵심 동사입니다.',
+            [['INDUCE','유발하다, 유도하다'], ['DEDUCE','연역하다, 추론하다'], ['CONDUCT','수행·지휘하다 / 행동'], ['PRODUCE','산출하다, 생산하다']]),
+          G(2, '다의어', "평가원 문맥에서 '돈·금융'이 아닌 함정 다의어",
+            '일상에서는 돈·은행 뜻이지만, 평가원에서는 통용·설명·공로·이해관계로 쓰이는 4개',
+            '금융 일상 뜻으로 직역하면 문맥이 완전히 어긋나는 1급 평가원 다의어 4선입니다.',
+            'gain wide currency(널리 통용되다), account for(설명하다), credit A with B(B를 A의 공로로 돌리다).',
+            [['CURRENCY','통용성, 일반적 수용'], ['ACCOUNT','설명하다, 비중을 차지하다'], ['CREDIT','공로로 돌리다, 신뢰하다'], ['INTEREST','이해관계, 이권']]),
+          G(3, '킬러', "평가원 극성(-) 반전 동사: '억제하다 · 저지하다'",
+            "일상 뜻(확인·연석·체포·화)을 버리면 모두 '진행을 억제·완화하다'로 통하는 4개",
+            'keep in check(억제하다), curb(통제하다), arrest(진행·침식을 저지하다), temper(과신을 누그러뜨리다).',
+            'arrest가 "체포하다"가 아니라 "진행을 멈추다"로 쓰일 때 극성 반전 함정에 주의하세요!',
+            [['CHECK','억제하다, 저지하다'], ['CURB','억제하다, 통제하다'], ['ARREST','(진행·침식을) 멈추다, 저지하다'], ['TEMPER','(극단·과신을) 누그러뜨리다']])
         ]
-    };
-
-    let currentLesson = 13;
-    let currentCardIndex = 0;
-    let isFlipped = false;
-    let currentFlatWordList = [];
-
-    function setLesson(lessonNumber) {
-        currentLesson = lessonNumber;
-        currentCardIndex = 0;
-
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.classList.remove('active');
-            btn.classList.replace('text-teal-700', 'text-gray-500');
-            btn.classList.replace('border-teal-700', 'border-transparent');
-            btn.classList.remove('bg-teal-50');
-            btn.classList.remove('font-extrabold');
-        });
-        const activeTab = document.getElementById(`tab-${lessonNumber}`);
-        activeTab.classList.add('active');
-        activeTab.classList.replace('text-gray-500', 'text-teal-700');
-        activeTab.classList.replace('border-transparent', 'border-teal-700');
-        activeTab.classList.add('bg-teal-50');
-        activeTab.classList.add('font-extrabold');
-
-        renderList();
-    }
-
-    function renderList() {
-        const listView = document.getElementById('listView');
-        let htmlContent = '';
-        
-        const words = db[currentLesson];
-        currentFlatWordList = words;
-
-        const groupedData = words.reduce((acc, word) => {
-            if (!acc[word.group]) acc[word.group] = [];
-            acc[word.group].push(word);
-            return acc;
-        }, {});
-
-        for (const [groupName, groupWords] of Object.entries(groupedData)) {
-            htmlContent += `
-                <div class="mb-8">
-                    <h2 class="text-[0.85rem] font-black text-teal-700 uppercase tracking-widest mb-3 pl-2 border-l-4 border-teal-500 shadow-sm py-1 bg-teal-50 rounded-r-lg">${groupName}</h2>
-                    <div class="space-y-4">
-            `;
-            
-            groupWords.forEach((item, index) => {
-                const id = `word-${currentLesson}-${index}`;
-                htmlContent += `
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300">
-                        <div class="p-4 flex justify-between items-center cursor-pointer active:bg-gray-50" onclick="toggleAccordion('${id}')">
-                            <div class="pr-4">
-                                <h3 class="text-lg font-bold text-gray-800 tracking-tight">${item.word}</h3>
-                                <p class="text-sm font-medium text-gray-500 mt-0.5">${item.meaning}</p>
-                            </div>
-                            <div class="w-8 h-8 flex-shrink-0 flex justify-center items-center rounded-full bg-teal-50 text-teal-600">
-                                <i id="icon-${id}" class="fa-solid fa-chevron-down transition-transform duration-300 text-sm"></i>
-                            </div>
-                        </div>
-                        
-                        <div id="content-${id}" class="accordion-content bg-gray-50 px-5 border-t border-gray-100">
-                            <div class="mb-4 mt-2">
-                                <span class="inline-flex items-center bg-teal-100 text-teal-800 text-[0.7rem] px-2.5 py-1 rounded-md font-bold mb-2 shadow-sm tracking-wide">
-                                    <i class="fa-solid fa-book-open mr-1.5"></i>어원 스토리 (Semantic Shift)
-                                </span>
-                                <p class="text-[0.9rem] text-gray-700 leading-relaxed font-medium break-keep">${item.root}</p>
-                            </div>
-                            <div class="pb-3">
-                                <span class="inline-flex items-center bg-amber-50 text-amber-700 border border-amber-200 text-[0.7rem] px-2.5 py-1 rounded-md font-bold mb-2 tracking-wide">
-                                    <i class="fa-solid fa-link mr-1.5"></i>동계어 (Family)
-                                </span>
-                                <p class="text-sm text-gray-600 font-bold">${item.cognates}</p>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-            htmlContent += `</div></div>`;
-        }
-        listView.innerHTML = htmlContent;
-        updateFlashcard();
-    }
-
-    function toggleAccordion(id) {
-        const content = document.getElementById(`content-${id}`);
-        const icon = document.getElementById(`icon-${id}`);
-        
-        if (content.classList.contains('open')) {
-            content.classList.remove('open');
-            icon.classList.remove('rotate-180');
-        } else {
-            content.classList.add('open');
-            icon.classList.add('rotate-180');
-        }
-    }
-
-    function toggleMode() {
-        const flashcardView = document.getElementById('flashcardView');
-        const modeBtn = document.getElementById('modeToggleBtn');
-        
-        if (flashcardView.classList.contains('hidden')) {
-            flashcardView.classList.remove('hidden');
-            flashcardView.classList.add('flex');
-            modeBtn.innerHTML = '<i class="fa-solid fa-list mr-1"></i> 목록보기';
-            updateFlashcard();
-        } else {
-            flashcardView.classList.add('hidden');
-            flashcardView.classList.remove('flex');
-            modeBtn.innerHTML = '<i class="fa-solid fa-clone mr-1"></i> 카드모드';
-        }
-    }
-
-    function updateFlashcard() {
-        const item = currentFlatWordList[currentCardIndex];
-        document.getElementById('cardGroup').innerText = `${currentLesson}강 - ${item.group.substring(3)}`;
-        document.getElementById('cardWord').innerText = item.word;
-        document.getElementById('cardWordBack').innerText = item.word;
-        document.getElementById('cardMeaning').innerText = item.meaning;
-        document.getElementById('cardRoot').innerText = item.root;
-        document.getElementById('cardCognates').innerText = item.cognates;
-        
-        document.getElementById('flashcardCounter').innerText = `${currentCardIndex + 1} / ${currentFlatWordList.length}`;
-        
-        if(isFlipped) {
-            document.getElementById('flashcard').classList.remove('rotate-y-180');
-            isFlipped = false;
-        }
-    }
-
-    function flipCard() {
-        const card = document.getElementById('flashcard');
-        isFlipped = !isFlipped;
-        if (isFlipped) {
-            card.classList.add('rotate-y-180');
-        } else {
-            card.classList.remove('rotate-y-180');
-        }
-    }
-
-    function prevCard() {
-        currentCardIndex = (currentCardIndex > 0) ? currentCardIndex - 1 : currentFlatWordList.length - 1;
-        updateFlashcard();
-    }
-
-    function nextCard() {
-        currentCardIndex = (currentCardIndex < currentFlatWordList.length - 1) ? currentCardIndex + 1 : 0;
-        updateFlashcard();
-    }
-
-    // 앱 초기화
-    window.onload = () => {
-        setLesson(13); // 시작 시 13강 선택
-    };
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>메타인지 단어장 (19강~20강)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        /* 기본 폰트 및 앱 스타일 */
-        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Pretendard', sans-serif; background-color: #f1f5f9; overflow-x: hidden; }
-        ::-webkit-scrollbar { width: 0px; background: transparent; }
-
-        /* 아코디언 애니메이션 */
-        .accordion-content { transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease, opacity 0.4s ease; max-height: 0; opacity: 0; overflow: hidden; }
-        .accordion-content.open { max-height: 500px; opacity: 1; padding-top: 1rem; padding-bottom: 1rem; }
-        
-        /* 3D 카드 뒤집기 애니메이션 */
-        .perspective-1000 { perspective: 1000px; }
-        .transform-style-3d { transform-style: preserve-3d; }
-        .backface-hidden { backface-visibility: hidden; }
-        .rotate-y-180 { transform: rotateY(180deg); }
-        .flip-card-inner { transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); }
-
-        /* 탭 액티브 상태 스타일 (비즈니스 블루 톤) */
-        .tab-btn.active { color: #1e40af; border-bottom-color: #1e40af; font-weight: 700; background-color: #dbeafe; }
-
-        /* 앱 컨테이너 */
-        .app-container { max-width: 480px; margin: 0 auto; background-color: #ffffff; min-height: 100vh; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-    </style>
-</head>
-<body>
-
-<div class="app-container flex flex-col h-screen overflow-hidden">
-    
-    <!-- 상단 헤더 (네이비 톤) -->
-    <header class="bg-slate-800 text-white p-4 sticky top-0 z-20 flex justify-between items-center shadow-lg">
-        <div>
-            <h1 class="text-xl font-extrabold tracking-tight"><i class="fa-solid fa-scale-balanced mr-2"></i>메타인지 단어장</h1>
-            <p class="text-xs text-slate-300 mt-1 font-medium">19강(경제) & 20강(정치)</p>
-        </div>
-        <button onclick="toggleMode()" id="modeToggleBtn" class="bg-blue-600 text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-md hover:bg-blue-500 transition transform active:scale-95">
-            <i class="fa-solid fa-layer-group mr-1"></i> 카드모드
-        </button>
-    </header>
-
-    <!-- 탭 내비게이션 (19강, 20강 분리) -->
-    <div class="flex bg-white shadow-sm sticky top-[72px] z-10 border-b border-slate-200">
-        <button id="tab-19" onclick="setLesson(19)" class="tab-btn active flex-1 py-3.5 text-sm text-slate-500 border-b-2 border-transparent transition duration-200"><i class="fa-solid fa-chart-line mr-1"></i> 19강 (경제·금융)</button>
-        <button id="tab-20" onclick="setLesson(20)" class="tab-btn flex-1 py-3.5 text-sm text-slate-500 border-b-2 border-transparent transition duration-200"><i class="fa-landmark fa-solid mr-1"></i> 20강 (정치·논쟁)</button>
-    </div>
-
-    <!-- 리스트 뷰 -->
-    <main id="listView" class="flex-1 overflow-y-auto p-4 space-y-6 pb-24 bg-slate-50">
-        <!-- JS로 동적 렌더링 -->
-    </main>
-
-    <!-- 플래시카드 뷰 (기본 숨김) -->
-    <div id="flashcardView" class="hidden absolute inset-0 bg-slate-900 bg-opacity-95 z-30 flex-col pb-10">
-        <div class="flex justify-between items-center p-5 text-white">
-            <span id="flashcardCounter" class="text-sm font-bold bg-slate-800 px-4 py-1.5 rounded-full border border-slate-600 shadow-inner">1 / 30</span>
-            <button onclick="toggleMode()" class="text-slate-400 hover:text-white transition transform hover:rotate-90"><i class="fa-solid fa-xmark text-3xl"></i></button>
-        </div>
-
-        <div class="flex-1 flex items-center justify-center p-6 w-full perspective-1000">
-            <div id="flashcard" class="w-full h-[65vh] max-w-sm relative transform-style-3d flip-card-inner cursor-pointer" onclick="flipCard()">
-                
-                <!-- 플래시카드 앞면 -->
-                <div class="absolute inset-0 w-full h-full bg-white rounded-3xl shadow-2xl backface-hidden flex flex-col justify-center items-center p-8 text-center border-b-8 border-blue-500">
-                    <span id="cardGroup" class="absolute top-6 text-xs font-bold text-blue-800 bg-blue-100 px-3 py-1 rounded-full border border-blue-200">그룹</span>
-                    <h2 id="cardWord" class="text-4xl font-black text-slate-800 mb-4 tracking-tight break-words">Word</h2>
-                    <p class="text-slate-400 text-sm mt-6 font-medium animate-pulse"><i class="fa-solid fa-hand-pointer mr-2"></i>카드를 눌러 뒤집기</p>
-                </div>
-
-                <!-- 플래시카드 뒷면 -->
-                <div class="absolute inset-0 w-full h-full bg-slate-800 rounded-3xl shadow-2xl backface-hidden rotate-y-180 flex flex-col p-6 text-white overflow-y-auto border-b-8 border-slate-950">
-                    <h2 id="cardWordBack" class="text-2xl font-bold mb-2 border-b border-slate-600 pb-2 text-blue-300">Word</h2>
-                    <p id="cardMeaning" class="text-2xl font-black mb-5 text-white">의미</p>
-                    
-                    <div class="bg-slate-700 rounded-xl p-4 mb-4 shadow-inner">
-                        <p class="text-[0.7rem] text-blue-300 mb-2 font-bold uppercase tracking-wider"><i class="fa-solid fa-book-open mr-1"></i> 어원 스토리 (Semantic Shift)</p>
-                        <p id="cardRoot" class="text-sm leading-relaxed text-slate-100 font-medium">어원 설명</p>
-                    </div>
-                    
-                    <div class="bg-slate-700 rounded-xl p-4 shadow-inner">
-                        <p class="text-[0.7rem] text-emerald-300 mb-2 font-bold uppercase tracking-wider"><i class="fa-solid fa-link mr-1"></i> 동계어 (Family)</p>
-                        <p id="cardCognates" class="text-sm font-bold text-emerald-100">동계어 설명</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 하단 좌우 네비게이션 버튼 -->
-        <div class="flex justify-center items-center space-x-8 px-6 pb-4">
-            <button onclick="prevCard()" class="w-16 h-16 rounded-full bg-slate-700 text-white flex justify-center items-center active:bg-slate-600 hover:bg-slate-600 transition transform active:scale-90 border border-slate-500 shadow-xl">
-                <i class="fa-solid fa-chevron-left text-2xl"></i>
-            </button>
-            <button onclick="nextCard()" class="w-16 h-16 rounded-full bg-blue-600 text-white flex justify-center items-center active:bg-blue-500 hover:bg-blue-500 transition transform active:scale-90 shadow-[0_0_20px_rgba(37,99,235,0.4)]">
-                <i class="fa-solid fa-chevron-right text-2xl"></i>
-            </button>
-        </div>
-    </div>
-</div>
-
-<script>
-    const db = {
-        // ----------------- [ 19강: 경제, 금융 (30단어) ] -----------------
-        19: [
-            // 그룹 1: 재산과 자본 (-cap-, -asset-, -prop-)
-            { word: "asset", meaning: "자산, 재산", root: "ad(충분히) + satis(충분한) → 빚을 모두 갚고도 남을 만큼 '충분히' 가지고 있는 것에서 유래하여 개인이나 회사의 귀중한 '자산'을 뜻하게 되었습니다.", cognates: "satisfy(만족시키다), saturate(흠뻑 적시다)", group: "1. 재산과 자본 (-cap-, -prop-)" },
-            { word: "stock", meaning: "주식, 주; 재고(품)", root: "나무의 '기둥, 그루터기'라는 뜻에서 유래했습니다. 나무 기둥이 자산의 든든한 뼈대가 되듯, 회사의 뼈대가 되는 '주식' 또는 창고에 뼈대처럼 쌓인 '재고'를 뜻합니다.", cognates: "stalk(줄기, 대)", group: "1. 재산과 자본 (-cap-, -prop-)" },
-            { word: "property", meaning: "재산, 소유물; 부동산, 토지", root: "propri(자신의 것) + ty → 남과 공유하는 것이 아니라, 오직 나 자신에게만 온전히 속해 있는 개인 소유의 물건이나 부동산을 뜻합니다.", cognates: "proper(적절한), appropriate(적절한, 도용하다)", group: "1. 재산과 자본 (-cap-, -prop-)" },
-            { word: "fortune", meaning: "재산, 부; 행운", root: "라틴어 fortuna(행운의 여신) → 로마 신화의 운명의 여신이 수레바퀴를 굴리며 변덕스럽게 가져다주는 '행운', 또는 그 행운으로 얻은 막대한 '재산'.", cognates: "fortunate(운이 좋은)", group: "1. 재산과 자본 (-cap-, -prop-)" },
-            { word: "capital", meaning: "자본; 수도; 대문자; 주요한", root: "caput(머리) + al → 사람의 몸에서 머리가 가장 중요하듯, 나라의 머리인 '수도', 사업을 시작할 때 가장 으뜸이 되는 밑천인 '자본'입니다.", cognates: "captain(선장), cap(모자)", group: "1. 재산과 자본 (-cap-, -prop-)" },
-            { word: "budget", meaning: "예산, 예산안", root: "라틴어 bulga(가죽 주머니) → 옛날 영국의 재무장관이 국가의 돈과 장부를 넣어 다니던 '작은 가죽 가방'을 열던 것에서 국가의 '예산'이라는 뜻이 나왔습니다.", cognates: "bulge(불룩하다)", group: "1. 재산과 자본 (-cap-, -prop-)" },
-
-            // 그룹 2: 지출과 소득 (-pend-, -come-)
-            { word: "expense", meaning: "지출, 비용, 경비", root: "ex(밖으로) + pend(매달다, 저울을 달다) → 예전에는 화폐 대신 은의 무게를 저울에 달아서 지불했기에, 내 지갑 밖으로 저울을 달아 빠져나간 '비용'.", cognates: "expend(쏟다, 들이다), expensive(비싼)", group: "2. 지출과 소득 (-pend-, -come-)" },
-            { word: "income", meaning: "수입, 소득", root: "in(안으로) + come(오다) → 일을 한 대가로 내 지갑이나 은행 통장 '안으로 들어오는(come in)' 돈, 즉 수입입니다.", cognates: "outcome(결과)", group: "2. 지출과 소득 (-pend-, -come-)" },
-            { word: "pay off", meaning: "(빚 등을) 다 갚다; 성공하다, 성과를 올리다", root: "pay(지불하다) + off(떨어져, 완전히) → 남은 빚을 '완전히' 다 갚아서 털어내거나, 오랫동안 노력한 것이 마침내 열매를 맺어 큰 보상을 얻는 것.", cognates: "pay(지불하다)", group: "2. 지출과 소득 (-pend-, -come-)" },
-            { word: "finance", meaning: "재정, 재무", root: "fin(끝내다) + ance → 밀려있는 빚이나 세금을 돈으로 모두 지불하여 채무 관계를 깔끔하게 '끝내다'에서 유래한 '재정, 재무'입니다.", cognates: "final(마지막의), finish(끝내다)", group: "2. 지출과 소득 (-pend-, -come-)" },
-            { word: "loan", meaning: "대출(금), 대여", root: "고대 노르드어 lán(빌려줌) → 누군가에게 대가 없이, 혹은 이자를 받기로 약속하고 임시로 물건이나 돈을 '빌려주는 행위'입니다.", cognates: "lend(빌려주다)", group: "2. 지출과 소득 (-pend-, -come-)" },
-            { word: "account", meaning: "거래, 예금 계좌; 계산, 회계", root: "ad(~로) + computare(계산하다) → 은행에 돈이 들어오고 나가는 것을 장부에 꼼꼼히 '계산해서' 적어둔 거래 내역이나 개인의 계좌.", cognates: "count(세다), computer(컴퓨터)", group: "2. 지출과 소득 (-pend-, -come-)" },
-
-            // 그룹 3: 경제의 흐름과 통화 (-eco-, -cur-)
-            { word: "economic", meaning: "경제학의, 경제(상)의", root: "oikos(집) + nomos(관리하다) → 원래 한 집안의 살림살이를 알뜰하게 꾸려나가던 것에서, 현대에 와서 국가 전체의 '경제'를 뜻하게 됨.", cognates: "economy(경제), ecology(생태학)", group: "3. 경제 흐름과 통화 (-eco-, -cur-)" },
-            { word: "commerce", meaning: "상업, 통상, 교섭", root: "com(함께) + merc(장사하다) → 여러 상인들이 시장이나 항구에 '함께' 모여 대규모로 물건을 사고파는 활발한 '상업' 거래.", cognates: "merchant(상인), market(시장)", group: "3. 경제 흐름과 통화 (-eco-, -cur-)" },
-            { word: "currency", meaning: "통화, 화폐; 유통", root: "cur(흐르다) + ency → 멈춰있는 것이 아니라 강물이 막힘없이 굽이쳐 흐르듯, 여러 사람들 사이의 손을 돌고 돌며 '유통되는' 돈.", cognates: "current(현재의, 흐름), occur(발생하다)", group: "3. 경제 흐름과 통화 (-eco-, -cur-)" },
-            { word: "temporary", meaning: "일시적인, 임시의", root: "temp(시간) + orary → 영구적으로 영원히 계속되는 것이 아니라, 한정되고 정해진 찰나의 '시간' 동안만 짤막하게 존재하는 상태.", cognates: "tempo(속도), contemporary(동시대의)", group: "3. 경제 흐름과 통화 (-eco-, -cur-)" },
-            { word: "annual", meaning: "1년의, 해마다의", root: "ann(1년) + ual → 태양이 365일마다 한 바퀴를 돌아 정확히 제자리로 오듯 '1년마다' 정기적으로 열리거나 주어지는.", cognates: "anniversary(기념일)", group: "3. 경제 흐름과 통화 (-eco-, -cur-)" },
-
-            // 그룹 4: 가치 평가와 전략 (-val-, -neg-)
-            { word: "estimate", meaning: "평가하다, 견적하다; 평가, 견적", root: "aes(구리, 돈) + timare(가치를 매기다) → 예전에 구리 동전이 얼마나 있는지 눈으로 어림잡아 보고 돈의 가치를 '계산하고 견적 내다'.", cognates: "esteem(존경하다, 높이 평가하다)", group: "4. 가치 평가와 전략 (-val-, -neg-)" },
-            { word: "negotiate", meaning: "협상하다", root: "neg(아니다) + otium(휴식) → 돈을 버느라 휴식할 틈도 없이 바쁘게 이익을 따지며 상인들이 거래처와 치열하게 '협상하다'.", cognates: "negate(부인하다), negative(부정적인)", group: "4. 가치 평가와 전략 (-val-, -neg-)" },
-            { word: "strategy", meaning: "전략, 계획", root: "stratos(군대) + agein(이끌다) → 고대 그리스에서 장군이 적군의 군대를 이기고 전쟁을 승리로 이끌기 위해 철저하게 짜내는 '전략'.", cognates: "strategic(전략적인)", group: "4. 가치 평가와 전략 (-val-, -neg-)" },
-            { word: "potential", meaning: "잠재적인, 발전 가능성이 있는", root: "pot(힘, 권력) + ential → 겉으로는 조용해서 잘 안 보이지만, 속에는 언제든 터져 나올 수 있는 막강한 '힘과 발전 가능성'을 품고 있는.", cognates: "potent(강력한), power(힘)", group: "4. 가치 평가와 전략 (-val-, -neg-)" },
-            { word: "risk", meaning: "위험, 모험", root: "라틴어 riscare(절벽을 항해하다) → 눈에 보이지 않는 뾰족한 암초가 숨어있는 바다를 향해 배를 모는 아슬아슬하고 '위험한' 투자나 모험.", cognates: "risky(위험한)", group: "4. 가치 평가와 전략 (-val-, -neg-)" },
-
-            // 그룹 5: 경제적 상승과 하락 (변화)
-            { word: "decline", meaning: "(가격) 하락; (가치가) 하락하다", root: "de(아래로) + clin(기울다) → 평평하던 길이나 산비탈이 갑자기 아래로 푹 꺼지듯 가격이나 회사의 가치가 바닥을 향해 꺾여 내려가는 모습.", cognates: "incline(기울이다), recline(비스듬히 기대다)", group: "5. 경제적 상승과 하락" },
-            { word: "boost", meaning: "증대하다; 경기 부양, 가격의 상승", root: "오래전 '소의 엉덩이를 뒤에서 밀어 올리다'라는 뜻에서 출발. 누군가 뒤에서 강력하게 팍 밀어주어 경기나 가격을 위로 솟구치게 띄우는 것.", cognates: "booster(촉진제)", group: "5. 경제적 상승과 하락" },
-            { word: "collapse", meaning: "붕괴되다, 무너지다, 폭락하다; 붕괴, 실패", root: "col(함께) + laps(미끄러지다) → 멀쩡하던 건물의 기둥들이 한꺼번에 우르르 '미끄러져' 바닥으로 주저앉으며 완전히 '폭락하고 붕괴하다'.", cognates: "lapse(경과, 소멸), relapse(재발하다)", group: "5. 경제적 상승과 하락" },
-            { word: "outcome", meaning: "결과, (구체적인) 성과", root: "out(밖으로) + come(오다) → 공장의 여러 제작 과정이 다 끝나고 최종적으로 문 밖으로 완성되어 걸어 나온 구체적인 '결과물'.", cognates: "come(오다)", group: "5. 경제적 상승과 하락" },
-            { word: "lay off", meaning: "~을 해고하다", root: "lay(놓다) + off(떨어져서) → 원래 열심히 일하던 자리에서 억지로 도구를 '내려놓게' 하고 회사에서 멀리 떨어지게 하여 영원히 쉬게 하는 '해고'.", cognates: "layer(층), off(분리)", group: "5. 경제적 상승과 하락" },
-            { word: "unemployed", meaning: "실업의, 무직의", root: "un(아닌) + em(안에) + ploy(접다, 얽히다) → 회사 시스템 안에 안전하게 고용되어 얽혀있지 '않고' 밖으로 튕겨 풀려나 직업이 없는 상태.", cognates: "employ(고용하다), employee(직원)", group: "5. 경제적 상승과 하락" },
-            { word: "possess", meaning: "소유하다, 가지다", root: "pot(할 수 있는, 힘) + sess(앉다) → 어떤 귀중한 물건이나 땅 위에 떡하니 주저앉아 내 마음대로 지배하고 통제할 수 있는 권리를 행사하는 '소유'.", cognates: "session(회의), possessive(소유욕이 강한)", group: "5. 경제적 상승과 하락" },
-            { word: "in need", meaning: "어려움에 처한, 궁핍한", root: "need(필요, 결핍) → 살아가는 데 꼭 필요한 것들(음식, 돈, 보금자리)이 텅 비어있어서 매우 궁핍하고 절실하게 '도움이 필요한' 상태.", cognates: "needy(가난한)", group: "5. 경제적 상승과 하락" }
-        ],
-
-        // ----------------- [ 20강: 정치, 논쟁 (30단어) ] -----------------
-        20: [
-            // 그룹 1: 선거와 후보 (-lect-, -cand-)
-            { word: "elect", meaning: "선거하다, 선출하다, 고르다", root: "e(밖으로) + lect(고르다) → 수많은 후보자들 중에서 국민들의 뜻에 가장 맞는 마음에 드는 사람 한 명을 콕 집어 '밖으로 골라내는' 행위.", cognates: "select(선택하다), collect(모으다)", group: "1. 선거와 후보 (-lect-, -cand-)" },
-            { word: "candidate", meaning: "후보자[출마자]; 지원자", root: "candidus(순백의) → 고대 로마에서 선거에 출마하는 사람이 뇌물을 받지 않는 자신의 맑고 청렴함을 과시하려고 '새하얀 토가'를 입은 데서 유래.", cognates: "candid(솔직한), candle(양초 - 하얀빛)", group: "1. 선거와 후보 (-lect-, -cand-)" },
-            { word: "run for", meaning: "~에 입후보하다, 출마하다", root: "run(달리다) + for(~을 위해) → 선거에서 시장이나 대통령 같은 특정한 자리를 차지하기 '위해' 유세장을 땀 흘리며 뛰어다니는 모습.", cognates: "run(달리다)", group: "1. 선거와 후보 (-lect-, -cand-)" },
-            { word: "campaign", meaning: "선거 운동, 유세, 캠페인", root: "라틴어 campus(평원) → 군대가 넓은 평원(campus)에서 텐트를 치고 벌이는 군사 작전에서 유래하여, 지금은 선거에서 이기기 위한 치열한 '유세 운동'.", cognates: "campus(캠퍼스), camp(야영지)", group: "1. 선거와 후보 (-lect-, -cand-)" },
-            { word: "party", meaning: "정당; 파티, 회합", root: "part(나누다) + y → 전체 국민이라는 큰 무리에서 비슷한 정치적 생각과 이념을 가진 사람들끼리 따로 '떨어져 나온(나뉜)' 무리인 '정당'.", cognates: "part(부분), apartment(아파트 - 나뉜 공간)", group: "1. 선거와 후보 (-lect-, -cand-)" },
-            
-            // 그룹 2: 권력과 정부 (-auth-, -dem-)
-            { word: "authority", meaning: "권위, 권한; (pl.) 당국", root: "auctor(창조자, 권위자) → 사회의 규칙을 처음으로 만들고 사람들을 강하게 이끌 수 있는 남다른 지혜와 힘을 가진 정부 기관의 '권위'나 '권한'.", cognates: "author(작가, 창조자), authentic(진짜의)", group: "2. 권력과 정부 (-auth-, -dem-)" },
-            { word: "command", meaning: "지휘하다, 명령하다; 지휘권; 명령", root: "com(완전히) + mand(맡기다) → 군대나 조직에서 부하들에게 해야 할 임무를 '완전히 맡기며' 위에서 아래로 강력하게 '명령하고 지휘하다'.", cognates: "demand(요구하다), mandatory(의무적인)", group: "2. 권력과 정부 (-auth-, -dem-)" },
-            { word: "democracy", meaning: "민주주의, 민주제", root: "demo(민중) + cracy(지배) → 소수의 왕이나 귀족이 아니라 평범한 대중(민중)들이 투표로 권력을 잡고 나라의 주인이 되어 지배하는 '민주주의'.", cognates: "demographic(인구학의), autocracy(독재)", group: "2. 권력과 정부 (-auth-, -dem-)" },
-            { word: "federal", meaning: "연방의, 연방제의", root: "foedus(조약, 동맹) → 미국처럼 여러 개의 완전히 독립된 주(State)들이 하나의 끈(조약)으로 단단히 묶여 뭉쳐서 나라를 이룬 '연방제의'.", cognates: "federation(연합, 연맹)", group: "2. 권력과 정부 (-auth-, -dem-)" },
-            { word: "cabinet", meaning: "(정치) 내각; 장식장, 캐비닛", root: "cabane(작은 오두막) → 소중한 귀중품을 보관하던 '작은 방(장식장)'에서, 나중에는 왕의 밀실에서 모여 회의하던 소수의 핵심 실권자들인 '내각'으로 뜻 확장.", cognates: "cabin(오두막, 객실)", group: "2. 권력과 정부 (-auth-, -dem-)" },
-            { word: "session", meaning: "(국회의) 회기, 기간; 학기", root: "sess(앉다) + ion → 국회의원이나 위원들이 법안을 통과시키기 위해 회의장에 다 같이 엉덩이를 붙이고 '앉아있는' 특정한 시간, 즉 '회기'.", cognates: "sit(앉다), possess(소유하다)", group: "2. 권력과 정부 (-auth-, -dem-)" },
-
-            // 그룹 3: 주장과 대립 (-pos-, -put-)
-            { word: "insist", meaning: "고집하다, 주장하다, 요구하다", root: "in(안에) + sist(서다) → 상대가 밖에서 뭐라고 화를 내든 자기 생각 '안에' 굳건히 발을 박고 '서서' 절대 고집을 꺾지 않고 '주장하다'.", cognates: "consist(구성되다), resist(저항하다)", group: "3. 주장과 대립 (-pos-, -put-)" },
-            { word: "oppose", meaning: "반대하다, 대항하다", root: "ob(반대쪽에) + pose(놓다) → 어떤 법안이나 의견에 대해, 상대방과 마주 보는 정반대 편에 딱 버티고 위치를 잡아 강하게 '반대하고 대항하다'.", cognates: "opposite(정반대의), position(위치)", group: "3. 주장과 대립 (-pos-, -put-)" },
-            { word: "dispute", meaning: "논쟁; 논쟁하다", root: "dis(떨어져서) + pute(생각하다) → 하나의 주제를 두고 서로의 '생각이 엇갈려' 하나로 모이지 못하고 날카로운 말로 맞붙어 싸우는 '논쟁'.", cognates: "computer(컴퓨터 - 셈하다), reputation(평판)", group: "3. 주장과 대립 (-pos-, -put-)" },
-            { word: "hostile", meaning: "적대적인", root: "host(적) + ile → 나를 찾아온 반가운 손님(guest)이 아니라, 총칼을 들고 국경을 쳐들어온 '적군(host)'을 대하듯 으르렁거리는 '적대적인' 태도.", cognates: "hostage(인질), host(군대, 주인)", group: "3. 주장과 대립 (-pos-, -put-)" },
-            { word: "indifferent", meaning: "무관심한", root: "in(부정) + differ(다르다) → 이 법안이 통과되든 말든 A와 B의 결과가 나한테는 조금도 '다르지' 않고 똑같아 보일 정도로 아예 '무관심한'.", cognates: "different(다른), difference(차이)", group: "3. 주장과 대립 (-pos-, -put-)" },
-            { word: "speak for", meaning: "~을 대변하다", root: "speak(말하다) + for(~을 위해) → 권력이 없거나 억압받아 스스로 나서기 힘든 약자들을 '위해' 대신 앞장서서 큰 목소리로 의견을 '대변하다'.", cognates: "speak(말하다)", group: "3. 주장과 대립 (-pos-, -put-)" },
-
-            // 그룹 4: 설득과 승인 (-suad-, -prov-)
-            { word: "persuade", meaning: "설득하다", root: "per(완전히) + suade(권하다, 달콤하게 하다) → 달콤하고 논리적인 말로 상대방의 닫힌 마음을 '완전히' 녹여서 내 쪽으로 넘어오게 '설득하다'.", cognates: "sweet(달콤한), dissuade(단념시키다)", group: "4. 설득과 승인 (-suad-, -prov-)" },
-            { word: "convince", meaning: "납득시키다, 확신시키다", root: "con(완전히) + vince(정복하다) → 단순한 감정이 아니라 확실한 논리적 증거를 통해 상대방의 의심을 '완전히 무찔러 정복하여' 내 말이 맞다고 '납득시키다'.", cognates: "victory(승리), invincible(무적의)", group: "4. 설득과 승인 (-suad-, -prov-)" },
-            { word: "approve", meaning: "찬성하다, 승인하다", root: "ad(~로) + prove(증명하다) → 어떤 정책이나 계획이 훌륭하고 옳다는 것을 사람들에게 인정하고 정부가 공식적으로 도장을 찍어 '승인하다'.", cognates: "prove(증명하다), improve(개선하다)", group: "4. 설득과 승인 (-suad-, -prov-)" },
-            { word: "declare", meaning: "선언하다, 공표하다; 단언하다", root: "de(완전히) + clar(명백한) → 혼자 속으로만 생각하지 않고, 대중 앞에서 확성기를 대고 모든 사실을 '완전히 명백하게' 끄집어내어 '선언하다'.", cognates: "clear(명확한), clarify(명확히 하다)", group: "4. 설득과 승인 (-suad-, -prov-)" },
-            { word: "assume", meaning: "추측하다, 사실이라고 생각하다", root: "ad(~로) + sum(취하다) → 아직 재판이 끝나거나 확실한 증거가 나오지 않았지만, 일단 마음속으로 그렇다고 결론을 '가져다(취하여)' '기정사실화하다'.", cognates: "consume(소비하다), presume(추정하다)", group: "4. 설득과 승인 (-suad-, -prov-)" },
-
-            // 그룹 5: 연합과 행위 (행정)
-            { word: "unify", meaning: "통일하다, 단일화하다", root: "uni(하나) + fy(만들다) → 각자 뿔뿔이 흩어져 싸우던 국가들이나, 나뉘어 있던 여러 정당의 의견을 힘을 합쳐 완벽한 '하나로 만들다(통일하다)'.", cognates: "universe(우주), unique(독특한)", group: "5. 연합과 행위 (행정)" },
-            { word: "union", meaning: "연합, 합병; (노동) 조합", root: "uni(하나) + on(명사) → 여러 명의 노동자들이나 단체가 부당한 대우에 맞서고 공동의 이익을 쟁취하기 위해 뜻을 모아 '하나'의 몸체로 결합한 '조합'.", cognates: "unit(단위), unite(연합하다)", group: "5. 연합과 행위 (행정)" },
-            { word: "conservative", meaning: "보수적인", root: "con(함께) + serv(지키다) + ive → 세상이 빠르게 변해도, 오랫동안 사회를 지탱해 온 옛날의 훌륭한 전통과 질서를 깨지 않고 그대로 '함께 지켜가려는'.", cognates: "preserve(보존하다), reserve(예약하다)", group: "5. 연합과 행위 (행정)" },
-            { word: "deed", meaning: "업적; 행위", root: "do(하다)의 고대 영어 명사형 → 말꾼들처럼 입으로만 떠들거나 머릿속 생각으로 끝내지 않고, 몸을 움직여 실제로 '실천에 옮긴' 훌륭한 '업적'.", cognates: "do(하다), indeed(정말로)", group: "5. 연합과 행위 (행정)" },
-            { word: "official", meaning: "공무원, 관리; 공무상의, 공식의", root: "offic(일, 직무) + ial → 개인적인 돈벌이가 아니라 국가나 정부가 국민을 위해 대신 맡긴 공적인 직무를 담당하고 수행하는 '공무원'.", cognates: "office(사무실), officer(장교)", group: "5. 연합과 행위 (행정)" },
-            { word: "reputation", meaning: "평판; 명성, 덕망", root: "re(다시) + put(생각하다) + ation → 그 정치인이 한 행동에 대해 대중들이 계속해서 '거듭 다시 생각'하고 입에 오르내리면서 사회적으로 굳어진 '평판'.", cognates: "dispute(논쟁하다), compute(계산하다)", group: "5. 연합과 행위 (행정)" },
-            { word: "postpone", meaning: "연기하다, 뒤로 미루다", root: "post(뒤에) + pon(놓다) → 오늘 당장 결론을 내야 할 골치 아픈 회의 안건을, 달력의 다음 달 '뒤쪽' 칸으로 휙 집어 던져 '놓고' '미루다'.", cognates: "postscript(추신), position(위치)", group: "5. 연합과 행위 (행정)" },
-            { word: "immediate", meaning: "즉각적인; 직접적인, 가장 가까운", root: "im(부정) + medi(중간) + ate → 사건이 터졌을 때, 나와 그 사건 사이에 생각할 '중간' 틈이나 방해물이 아무것도 없이 곧바로 행동이 이어지는 '즉각적인'.", cognates: "medium(중간의), middle(중간)", group: "5. 연합과 행위 (행정)" }
+      },
+      {
+        day: 2,
+        groups: [
+          G(0, '어근', '어근 -tract- (끌어당기다 · 뽑아내다)',
+            "'끌다/뽑아내다(tract)' 어근이 들어간 단어 4개",
+            '라틴어 trahere(끌다) → -tract-. 떼어내 끌면 추상(abstract), 흩어지게 끌면 주의 분산(distract)!',
+            'contract는 "계약하다" 외에 과학 지문에서 expand의 반의어인 "수축하다"로 자주 출제됩니다.',
+            [['ABSTRACT','추상적인 / 추출하다'], ['EXTRACT','추출하다, 뽑아내다'], ['DISTRACT','주의를 분산시키다'], ['CONTRACT','수축하다 / 계약하다']]),
+          G(1, '어근', '어근 -ten-/-tain- (꽉 잡다 · 유지하다)',
+            "'꽉 붙잡고 유지하다(tain)' 어근이 공통인 4개",
+            '라틴어 tenere(잡다) → -tain-. 뒤에 붙잡아 두면 보유(retain), 아래서 받쳐 잡으면 지속(sustain)!',
+            'contain은 "포함하다" 외에 "확산을 억제하다"라는 숨은 부정 뜻으로도 출제됩니다.',
+            [['RETAIN','보유하다, 유지하다'], ['SUSTAIN','지탱하다, 지속하다'], ['CONTAIN','포함하다 / (확산을) 억제하다'], ['ABSTAIN','삼가다, 기권하다']]),
+          G(2, '다의어', "일상 명사 → 평가원 '추상 동사' 전환",
+            '항구·날씨·우승자·채널 같은 명사가 평가원에서 동사로 쓰이는 4개',
+            'harbor(품다), weather(위기를 견뎌내다), champion(적극 옹호하다), channel(에너지·자원을 쏟다).',
+            '구문 괄호 [ ]/( )로 본동사 자리를 먼저 확인하면 명사 착각을 100% 막을 수 있습니다.',
+            [['HARBOR','(의심·감정을) 마음속에 품다'], ['WEATHER','(위기·불황을) 무사히 견뎌내다'], ['CHAMPION','(사상·권리를) 적극 옹호하다'], ['CHANNEL','(에너지·자원을) 특정 방향으로 쏟다']]),
+          G(3, '킬러', "평가원 30번 반전 다의어: '규범·견해를 따르다/준수하다'",
+            "관찰·존경·구독 같은 일상 뜻 외에 '규칙을 준수하거나 견해에 동의하다'로 쓰이는 4개",
+            'observe(규칙을 준수하다), honor(약속을 이행하다), conform(규범에 순응하다), subscribe to(이론에 동의하다).',
+            'honor an agreement(계약을 이행하다), subscribe to a view(견해에 동의하다)는 30번 단골입니다.',
+            [['OBSERVE','(규칙·절차를) 준수하다'], ['HONOR','(약속·계약을) 성실히 이행하다'], ['CONFORM','(규범·기준에) 순응하다'], ['SUBSCRIBE','(이론·견해에) 동의하다, 지지하다']])
         ]
+      },
+      {
+        day: 3,
+        groups: [
+          G(0, '어근', '어근 -pel-/-puls- (밀다 · 추진하다)',
+            "'밀어붙이다(pel)' 어근을 공유하는 동사 4개",
+            '라틴어 pellere(밀다) → -pel-. 강하게 밀면 강요(compel), 뒤로 밀면 격퇴(repel), 밖으로 밀면 추방(expel)!',
+            'compel A to V(A가 V하게 강요하다/만들다)는 인과 관계 핵심 구문입니다.',
+            [['COMPEL','강요하다, ~하게 만들다'], ['IMPEL','재촉하다, 추동하다'], ['REPEL','물리치다, 격퇴하다'], ['EXPEL','추방하다, 배출하다']]),
+          G(1, '어근', '어근 -ced-/-ceed- (가다 · 나아가다)',
+            "'가다/나아가다(ced/ceed)' 어근을 공유하는 4개",
+            '라틴어 cedere(가다) → precede(앞서다), recede(물러나다), concede(양보·인정하다), exceed(초과하다).',
+            'recede(물러나다/희미해지다)는 Track 8 인지 지문에서 의식적 통제가 줄어들 때 자주 쓰입니다.',
+            [['PRECEDE','선행하다, 앞서다'], ['RECEDE','물러나다, 희미해지다'], ['CONCEDE','인정하다, 양보하다'], ['EXCEED','초과하다, 뛰어넘다']]),
+          G(2, '다의어', "과학·논리 지문: '가설·주장을 입증/검증하다 (+)'",
+            "실험·논문 지문에서 '증거로 입증·검증하다'라는 긍정(+) 동사 4개",
+            'confirm(확증하다), validate(타당성을 입증하다), substantiate(구체적 증거로 입증하다), verify(진위를 검증하다).',
+            'Anti-Bias 지문에서 falsify(반증하다)의 정반대 극성(+)으로 대조 출제됩니다.',
+            [['CONFIRM','확증하다, 사실임을 확인하다'], ['VALIDATE','타당성·효력을 입증하다'], ['SUBSTANTIATE','구체적 증거로 입증하다'], ['VERIFY','진위·정확성을 검증하다']]),
+          G(3, '킬러', '학교·일상 뜻 배반! 평가원 학술·실험 문맥 다의어',
+            '훈육·교수진·과목·중간크기가 아닌 학문·능력·피험자·매개체로 쓰이는 4개',
+            'discipline(학문 분야), faculty(타고난 인지 능력), subject(실험 피험자), medium(전달 매개체).',
+            'across disciplines(학문 분야를 넘나들어), human faculty(인간의 인지 능력)로 바로 번역하세요.',
+            [['DISCIPLINE','학문 분야, 분과'], ['FACULTY','타고난 정신적·인지적 능력'], ['SUBJECT','실험 피험자, 연구 대상'], ['MEDIUM','전달 매개체, 수단']])
+        ]
+      },
+      {
+        day: 4,
+        groups: [
+          G(0, '어근', '어근 -scrib- (쓰다 · 새기다)',
+            "'쓰다/새기다(scribe)' 어근이 들어간 동사 4개",
+            '라틴어 scribere(쓰다). 안에 새기면 inscribe, 미리 적어 규정하면 prescribe, 원인을 돌리면 ascribe!',
+            'ascribe A to B(A를 B의 탓/공으로 돌리다)는 원인과 결과 방향을 정확히 잡아야 합니다.',
+            [['INSCRIBE','새기다, 각인하다'], ['PRESCRIBE','처방하다, 규정하다'], ['ASCRIBE','~의 탓/공으로 돌리다'], ['TRANSCRIBE','기록하다, 전사하다']]),
+          G(1, '어근', '어근 -pos- (놓다 · 두다)',
+            "'놓다/두다(pose)' 어근이 공통인 동사 4개",
+            '라틴어 ponere(놓다). 위에 얹어 놓으면 부과(impose), 밖에 드러내 놓으면 노출(expose), 맞서 놓으면 반대(oppose)!',
+            'impose costs on(~에 비용/부담을 부과하다)은 경제·인지 지문 단골 표현입니다.',
+            [['IMPOSE','부과하다, 강요하다'], ['EXPOSE','노출시키다, 폭로하다'], ['OPPOSE','반대하다, 대항하다'], ['PROPOSE','제안하다, 제시하다']]),
+          G(2, '다의어', "평가원 숨은 부정어: '방해하다 · 약화시키다 (-)'",
+            'not 없이도 문장 극성을 (-)로 뒤집는 방해·약화 동사 4개',
+            'preclude(사전에 막다), inhibit(억제·저해하다), detract(가치를 깎아내리다), undermine(기반을 약화시키다).',
+            'Track 3·7 숨은 부정어 핵심! 문장 전체 극성을 (-)로 즉시 전환해 읽어야 합니다.',
+            [['PRECLUDE','사전에 막다, 배제하다'], ['INHIBIT','억제하다, 저해하다'], ['DETRACT','가치·효과를 깎아내리다'], ['UNDERMINE','기반·신뢰를 서서히 약화시키다']]),
+          G(3, '킬러', "평가원 30·42번 반전 다의어: '이해하다 · 인식·감지하다'",
+            "등록·감사·읽기·잡기 외에 '마음에 인식되다/진가를 이해하다'로 쓰이는 4개",
+            'register(마음에 인식·감지되다), appreciate(진가·규모를 제대로 이해하다), read(신호를 해석하다), grasp(원리를 파악하다).',
+            'appreciate는 감사보다 "진가·중요성을 이해하다"로 평가원에 훨씬 자주 출제됩니다.',
+            [['REGISTER','마음에 새겨지다, 인식·감지되다'], ['APPRECIATE','진가·규모를 제대로 이해하다'], ['READ','(신호·표정·의미를) 해석하다'], ['GRASP','(핵심 원리를) 파악하다, 이해하다']])
+        ]
+      },
+      {
+        day: 5,
+        groups: [
+          G(0, '어근', '어근 -fer- (나르다 · 옮기다)',
+            "'나르다/옮기다(fer)' 어근이 들어간 동사 4개",
+            '라틴어 ferre(나르다). 안으로 뜻을 나르면 추론(infer), 함께 나르면 수여·협의(confer), 건너 나르면 전이(transfer)!',
+            'defer to(~의 의견에 경의를 표해 따르다)는 postpone(미루다)과 구별하세요.',
+            [['INFER','추론하다'], ['CONFER','수여하다 / 협의하다'], ['DEFER','미루다 / (~에) 따르다'], ['TRANSFER','이동·전이하다']]),
+          G(1, '어근', '어근 -ject- (던지다 · 투사하다)',
+            "'던지다(ject)' 어근을 공유하는 동사 4개",
+            '라틴어 iacere(던지다). 안으로 던지면 주입(inject), 앞으로 던지면 투사·예측(project), 뒤로 던지면 거부(reject)!',
+            'project A onto B(A를 B에 투사하다)는 인지심리 지문에서 자주 쓰입니다.',
+            [['INJECT','주입하다, 불어넣다'], ['PROJECT','투영·투사하다 / 예측하다'], ['REJECT','거부하다, 기각하다'], ['EJECT','배출하다, 쫓아내다']]),
+          G(2, '다의어', "평가원 문맥 극성: '굴복하다 · 양보·내어주다'",
+            "압력이나 상대에게 '굴복하다/양보하다'라는 뜻을 공유하는 4개",
+            'yield(굴복·양보하다), surrender(포기·항복하다), concede(인정·양보하다), succumb(유혹·편향에 굴복하다).',
+            'yield는 "산출하다(+)"와 "굴복하다(-)" 두 뜻이 극명히 갈리므로 전치사 to 유무를 확인하세요!',
+            [['YIELD','굴복하다, 양보하다 / 산출하다'], ['SURRENDER','항복하다, (통제를) 포기하다'], ['CONCEDE','사실을 인정하고 양보하다'], ['SUCCUMB','유혹·압력·편향에 굴복하다']]),
+          G(3, '킬러', "일상 사물 뜻 배반! 평가원 추상 '수단·척도·작용' 명사",
+            "차량·악기·대행사 같은 사물 뜻이 아니라 '수단·조치·주체성'으로 쓰이는 4개",
+            'measure(조치·방책), vehicle(전달 수단), instrument(목적 달성의 도구), agency(행위 주체성·능동적 작용력).',
+            'personal agency(개인의 행위 주체성)는 철학·교육 지문 3점 킬러 단골 명사입니다.',
+            [['MEASURE','조치, 방책, 척도'], ['VEHICLE','(사상·감정의) 전달 수단'], ['INSTRUMENT','목적 달성의 도구, 수단'], ['AGENCY','행위 주체성, 능동적 작용력']])
+        ]
+      },
+      {
+        day: 6,
+        groups: [
+          G(0, '어근', '어근 -rupt- (깨뜨리다 · 터지다)',
+            "'깨뜨리다/터지다(rupt)' 어근이 들어간 단어 4개",
+            '라틴어 rumpere(깨뜨리다). 산산이 깨면 방해·붕괴(disrupt), 완전히 깨면 부패(corrupt), 뚝 끊기면 갑작스러운(abrupt)!',
+            'disrupt(방해·붕괴시키다)는 기술·생태 지문에서 기존 질서를 깨뜨릴 때 자주 쓰입니다.',
+            [['DISRUPT','방해·붕괴시키다'], ['CORRUPT','부패·왜곡시키다'], ['ABRUPT','갑작스러운, 퉁명스러운'], ['ERUPT','분출하다, 폭발하다']]),
+          G(1, '어근', '어근 -flu- (흐르다 · 넘치다)',
+            "'흐르다(flu/fluct)' 어근이 들어간 단어 4개",
+            '라틴어 fluere(흐르다). 안으로 흘러들면 영향(influence), 파도처럼 흐르면 변동(fluctuate), 넘쳐흐르면 불필요한(superfluous)!',
+            'fluency(유창함)는 인지심리 지문에서 "이해의 착각(illusion of fluency)"으로 자주 등장합니다.',
+            [['INFLUENCE','영향력, 영향을 미치다'], ['FLUENT','유창한, 매끄러운'], ['FLUCTUATE','변동하다, 오르내리다'], ['SUPERFLUOUS','불필요한, 과잉의']]),
+          G(2, '다의어', "평가원 빈출 형용사: '사소한 · 주변적 · 부수적인'",
+            "핵심이 아니라 '사소하고 주변적인'이라는 뜻의 형용사 4개",
+            'trivial(사소한), marginal(주변적·미미한), peripheral(주변부의), incidental(부수적·우발적인).',
+            '지문에서 central/core와 이항대립(A팀 vs B팀)을 이루는 핵심 형용사 축입니다.',
+            [['TRIVIAL','사소한, 하찮은'], ['MARGINAL','주변적인, 미미한'], ['PERIPHERAL','주변부의, 핵심이 아닌'], ['INCIDENTAL','부수적인, 우발적인']]),
+          G(3, '킬러', '일상 뜻 함정! 평가원 1급 반전 형용사',
+            "소리·소설·날것 같은 일상 뜻이 아니라 '결정적·타당한·참신한·원초적'으로 쓰이는 4개",
+            'critical(결정적인), sound(타당한·건전한), novel(참신한), raw(가공되지 않은 원초적 자료).',
+            'raw data(가공 전 원자료), sound reasoning(타당한 추론)으로 즉각 치환하세요.',
+            [['CRITICAL','결정적인, 중대한'], ['SOUND','(논리·판단이) 타당한, 건전한'], ['NOVEL','참신한, 전례 없는'], ['RAW','가공되지 않은, 원초적인']])
+        ]
+      },
+      {
+        day: 7,
+        groups: [
+          G(0, '어근', '어근 -cap-/-cep- (잡다 · 받아들이다)',
+            "'잡다/받아들이다(ceive/cept)' 어근이 들어간 단어 4개",
+            '라틴어 capere(잡다). 완전히 잡으면 지각(perceive), 빗나가게 잡으면 기만(deceive), 아래서 잘 받아들이면 취약한(susceptible)!',
+            'deceive(기만하다)와 susceptible to(~에 취약한)는 심리·편향 지문 단골어입니다.',
+            [['PERCEIVE','지각하다, 인식하다'], ['CONCEIVE','구상하다, 상상하다'], ['DECEIVE','속이다, 기만하다'], ['SUSCEPTIBLE','영향을 받기 쉬운, 취약한']]),
+          G(1, '어근', '어근 -vid-/-vis- (보다 · 분별하다)',
+            "'보다(vid/vis)' 어근을 공유하는 단어 4개",
+            '라틴어 videre(보다). 밖으로 보이면 명백한(evident), 미리 보면 대비(provision), 미리 안 보고 해내면 즉흥(improvise)!',
+            'improvise(즉흥적으로 해내다)는 예술·재즈·창의성 지문에서 자주 출제됩니다.',
+            [['EVIDENT','명백한, 분명한'], ['PROVISION','대비, 공급, 조항'], ['SUPERVISE','감독하다, 관리하다'], ['IMPROVISE','즉흥적으로 해내다']]),
+          G(2, '다의어', "평가원 30·33번: '자원·잠재력을 적극 활용하다'",
+            "마구·착취·두드리기 외에 '힘이나 잠재력을 적극 끌어내 활용하다'로 쓰이는 4개",
+            'harness(동력화·활용하다), exploit(자원을 최대한 활용하다), tap(잠재력을 끌어내다), leverage(지렛대 삼아 극대화하다).',
+            'tap into(~을 끌어내 활용하다)와 exploit(자원 활용)의 긍정(+) 문맥을 놓치지 마세요.',
+            [['HARNESS','(자연력·기술을) 동력화·활용하다'], ['EXPLOIT','(자원·기회를) 최대한 활용하다'], ['TAP','(잠재력·자원을) 끌어내다'], ['LEVERAGE','지렛대 삼아 극대화하다']]),
+          G(3, '킬러', "평가원 킬러 다의어: '책임·부담을 지다 / 지우다'",
+            "충전·세금·곰·추정 외에 '책임·부담을 지거나 맡기다'로 쓰이는 4개",
+            'charge(임무·책임), tax(능력·체력에 큰 부담을 주다), bear(책임·비용을 감당하다), assume(역할·책임을 떠맡다).',
+            'tax working memory(작업 기억에 큰 부담을 주다)는 30·42번 킬러 문맥으로 유명합니다.',
+            [['CHARGE','임무·책임을 맡기다 / 책임'], ['TAX','(능력·체력에) 큰 부담을 주다'], ['BEAR','(책임·비용을) 감당하다, 지다'], ['ASSUME','(역할·책임을) 떠맡다']])
+        ]
+      },
+      {
+        day: 8,
+        groups: [
+          G(0, '어근', '어근 -cap-/-cep- (잡다 · PIE *kap-)',
+            "손으로 '잡다·취하다(take)' 어근이 숨어 있어요",
+            'PIE *kap-(잡다) → 라틴어 capere(-cap-/-cep-). 포로(captive)부터 수용적(receptive)까지 모두 "잡아들임" 이미지!',
+            'susceptible to(~에 취약한/영향받기 쉬운)는 평가원 빈칸·어휘 단골 표현입니다.',
+            [['CAPTIVE','사로잡힌, 포로'], ['RECEPTIVE','수용적인, 잘 받아들이는'], ['SUSCEPTIBLE','영향받기 쉬운, 취약한'], ['INCEPTION','시작, 개시']]),
+          G(1, '어근', '어근 -duc-/-duct- (이끌다 · PIE *deuk-)',
+            "앞으로 '이끌다(lead)' 라틴 어근 4형제",
+            'PIE *deuk-(이끌다) → 라틴어 ducere. 안으로 이끌면 유발(induce), 아래로 이끌면 연역(deduce)!',
+            'be conducive to(~에 도움이 되다/기여하다)는 전치사 to 뒤 명사/동명사와 함께 출제됩니다.',
+            [['INDUCE','유발하다, 유도하다'], ['DEDUCE','연역하다, 추론하다'], ['CONDUCIVE','~에 도움이 되는'], ['DUCTILE','유연한, 잘 늘어나는']]),
+          G(2, '다의어', '평가원 1급 학술 다의어 (일상뜻 함정)',
+            '돈·훈육·흥미·여백이 아닌 평가원 학술 뜻으로 출제되는 명사',
+            '일상 뜻으로 직역하면 문맥이 완전히 꼬이는 1급 학술 명사 4선입니다.',
+            'gain wide currency(널리 통용되다), academic discipline(학문 분야), competing interests(상충하는 이해관계).',
+            [['CURRENCY','통용성, 설득력'], ['DISCIPLINE','학문 분야, 분과'], ['INTEREST','이해관계, 이권'], ['MARGIN','차이, 여지, 한계']]),
+          G(3, '킬러', "'막다·저해하다' 숨은 부정 동사 (- 극성)",
+            'not 없이 문장의 극성을 마이너스(-)로 뒤집는 방해 동사',
+            'preclude(미리 닫아 막다), inhibit(안에 붙잡아 억제하다), detract(끌어내려 깎아내리다), stifle(숨 막히게 억누르다).',
+            'Track 7 Part 2 핵심! not이 없어도 문장 전체를 부정(-)으로 전환하므로 극성 체크가 필수입니다.',
+            [['PRECLUDE','사전에 막다, 배제하다'], ['INHIBIT','억제하다, 저해하다'], ['DETRACT','가치를 깎아내리다'], ['STIFLE','억누르다, 질식시키다']])
+        ]
+      },
+      {
+        day: 9,
+        groups: [
+          G(0, '어근', '어근 -jac-/-ject- (던지다 · L. iacere)',
+            "밖으로·아래로·사이에 '던지다(throw)' 어근",
+            '라틴어 iacere(던지다) → -jac-/-ject-. 함께 던져 추측(conjecture), 가로질러 던진 궤적(trajectory)!',
+            'trajectory(궤적/발전 경로)는 과학·사회 변화 지문에서 자주 쓰입니다.',
+            [['CONJECTURE','추측, 억측'], ['TRAJECTORY','궤적, 발전 경로'], ['DEJECTED','낙담한, 의기소침한'], ['INTERJECT','불쑥 끼어들어 말하다']]),
+          G(1, '어근', '어근 -pon-/-pos- (놓다·두다 · L. ponere)',
+            "나란히·앞에·위에 '놓다(put)' 어근",
+            '라틴어 ponere(놓다) → -pon-/-pos-. 나란히 놓으면 병치(juxtapose), 앞에 나서서 놓으면 지지자(proponent)!',
+            'disposition(기질/성향)은 심리·철학 지문에서 temperament의 패러프레이징으로 출제됩니다.',
+            [['JUXTAPOSE','나란히 놓다, 병치하다'], ['PROPONENT','지지자, 옹호자'], ['SUPERIMPOSE','위에 겹쳐 놓다'], ['DISPOSITION','기질, 성향']]),
+          G(2, '다의어', '평가원 다의어 — 설명·부담·책임·피실험자',
+            '은행계좌·곰·충전·과목으로 읽으면 오답 되는 다의어',
+            '초중등 일상 뜻이 머리에 박혀 있어 평가원 30·42번에서 오답률이 높은 4어입니다.',
+            'account for(설명하다), bear the cost(비용을 감당하다), subject(실험 피험자).',
+            [['ACCOUNT','설명하다, 비중을 차지하다'], ['BEAR','(부담·결과를) 감당하다'], ['CHARGE','책임, 임무(를 맡기다)'], ['SUBJECT','실험 피험자, 연구 대상']]),
+          G(3, '킬러', "'당연시하다·전제하다' 암묵적 가정 어휘",
+            "논증의 출발점이 되는 '전제·가정' 킬러 어휘",
+            'presuppose(미리 아래에 두다), postulate(자명한 공리로 요구·가정하다).',
+            '평가원 33~34번 철학·논리 지문에서 "숨은 전제를 비판하다" 구조로 자주 등장합니다.',
+            [['PRESUPPOSE','미리 전제하다'], ['ASSUME','당연시하다, 가정하다'], ['PREMISE','전제, 논거'], ['POSTULATE','가정하다, 공리로 삼다']])
+        ]
+      },
+      {
+        day: 10,
+        groups: [
+          G(0, '어근', '어근 -vert-/-vers- (돌리다 · PIE *wert-)',
+            "방향을 '돌리다(turn)' 어근 4어",
+            'PIE *wert-(돌리다) → 라틴어 vertere. 위기를 돌려 피하면 avert, 아래서 뒤집으면 subvert!',
+            'divergent(분기하는/발산적) vs convergent(수렴적)는 인지심리 지문 단골 대립쌍입니다.',
+            [['AVERT','(위기를) 피하다, 돌리다'], ['SUBVERT','전복하다, 뒤엎다'], ['DIVERGENT','분기하는, 발산적인'], ['VERSATILE','다재다능한, 다용도의']]),
+          G(1, '어근', '어근 -flect-/-flex- (구부리다 · L. flectere)',
+            "빛·목소리·몸을 '구부리다(bend)' 어근",
+            '라틴어 flectere(구부리다). 빗나가게 구부리면 deflect, 목소리를 구부리면 억양(inflection)!',
+            'reflexive(반사적인/재귀적인)는 reflective(숙고하는)와 혼동하기 쉬우니 철자 주의!',
+            [['DEFLECT','빗나가게 하다, 돌리다'], ['INFLECTION','억양 변화, 어형 변화'], ['REFLEXIVE','반사적인, 무의식적인'], ['CIRCUMFLEX','곡절 악센트, 구부러진']]),
+          G(2, '다의어', '평가원 다의어 동사 — 권한 행사·생각을 품다',
+            '운동·오락·항구·명령이 아닌 추상 동사 뜻',
+            '구체적 일상 동사/명사가 평가원에서는 고도의 추상 동사로 확장되어 쓰입니다.',
+            'exercise authority(권한을 행사하다), entertain a hypothesis(가설을 고려하다), harbor doubts(의심을 품다), command respect(존경을 이끌어내다).',
+            [['EXERCISE','(권한·영향력을) 행사하다'], ['ENTERTAIN','(생각·가설을) 품다, 고려하다'], ['HARBOR','(의심·감정을) 마음속에 품다'], ['COMMAND','(존경·지지를) 이끌어내다']]),
+          G(3, '킬러', '접두사 sub-(아래)가 추상화된 평가원 단골 4어',
+            "모두 sub-로 시작해 '아래에서 받치거나 은밀히 작용'하는 어휘",
+            'subtle(베틀 아래 미세한 실→미묘한), subsidize(아래서 앉아 돕다→보조금을 주다), substantiate(아래 실체를 대다→입증하다).',
+            'subordinate(하위의/종속시키다)는 A is subordinate to B(A가 B에 종속되다)로 방향성 주의!',
+            [['SUBTLE','미묘한, 포착하기 어려운'], ['SUBSIDIZE','보조금을 지급하다'], ['SUBSTANTIATE','증거로 입증하다'], ['SUBORDINATE','하위의, 종속시키다']])
+        ]
+      },
+      {
+        day: 11,
+        groups: [
+          G(0, '어근', '어근 -flu-/-flux- (흐르다 · PIE *bhleu-)',
+            "물처럼 '흐르다·넘치다(flow)' 어근",
+            'PIE *bhleu-(넘쳐흐르다) → 라틴어 fluere. 재물이 흘러넘치면 affluent, 필요 이상 넘치면 superfluous!',
+            'superfluous(불필요한/과잉의)는 평가원 어휘 추론에서 essential의 반의어로 출제됩니다.',
+            [['AFFLUENT','부유한, 풍족한'], ['CONFLUENCE','합류, 융합'], ['SUPERFLUOUS','불필요한, 과잉의'], ['FLUCTUATE','변동하다, 오르내리다']]),
+          G(1, '어근', '어근 -cid-/-cis- (자르다 · L. caedere)',
+            "군더더기를 날카롭게 '자르다(cut)' 어근",
+            '라틴어 caedere(자르다) → -cid-/-cis-. 핵심을 예리하게 베어내면 incisive, 짧게 잘라내면 concise!',
+            'precision(정밀도)과 accuracy(정확도)는 과학 실험 지문 핵심 개념어입니다.',
+            [['INCISIVE','예리한, 날카로운'], ['CONCISE','간결한, 축약된'], ['DECISIVE','결정적인, 단호한'], ['PRECISION','정밀도, 정확성']]),
+          G(2, '다의어', '평가원 학술 명사 — 매개·체제·수단·재능',
+            "중간·정권·건물·자동차가 아니라 '매개체·관리체계·수월함·전달수단'으로 쓰이는 단어",
+            '일상 명사가 인문·사회·과학 지문에서 추상적 매개·체계로 승격된 4어입니다.',
+            'vehicle for thought(사고의 전달 수단), with facility(수월하게/능숙하게), regulatory regime(규제 체계).',
+            [['MEDIUM','전달 매개체, 수단'], ['REGIME','관리 체계, 제도'], ['FACILITY','수월함, 능숙한 재능'], ['VEHICLE','(사상·감정의) 전달 수단']]),
+          G(3, '킬러', '과학철학·인지심리 킬러 지문 핵심 4어',
+            '포퍼의 반증 가능성, 경험적 검증, 휴리스틱 등 과학철학 단골 어휘',
+            'empirical(경험·관찰에 기반한), falsifiable(반증 가능한), heuristic(어림짐작 인지 지름길), anomaly(기존 이론으로 설명 안 되는 변칙 사례).',
+            'Track 7·8 및 Anti-Bias Reading의 핵심 철학 지문에 직결되는 1등급 필수어입니다.',
+            [['EMPIRICAL','경험적인, 실증적인'], ['FALSIFIABLE','반증 가능한'], ['HEURISTIC','휴리스틱, 어림짐작'], ['ANOMALY','변칙, 예외적 현상']])
+        ]
+      },
+      {
+        day: 12,
+        groups: [
+          G(0, '어근', '어근 -ten-/-tain-/-tin- (잡고 있다 · PIE *ten-)',
+            "끝까지 '잡고 유지하다(hold)' 어근",
+            'PIE *ten-(당기다/잡다) → 라틴어 tenere. 끝까지 꽉 잡으면 tenacious, 주제와 맞닿아 잡으면 pertinent!',
+            'abstain from(~을 삼가다/기권하다)은 숨은 부정 극성으로 읽어야 합니다.',
+            [['TENACIOUS','집요한, 완강한'], ['PERTINENT','적절한, 관련 있는'], ['SUSTAIN','지탱하다, 지속하다'], ['ABSTAIN','삼가다, 기권하다']]),
+          G(1, '어근', '어근 -lig-/-lect- (묶다·고르다 · L. ligare/legere)',
+            "의무로 '묶거나' 여러 곳에서 '골라내다'",
+            'ligare(묶다: obligate, allegiance)와 legere(고르다: negligent, eclectic)가 어원적으로 만난 4어입니다.',
+            'eclectic(절충적인/다양한 곳에서 고른)은 예술·건축·철학 지문에서 자주 등장합니다.',
+            [['OBLIGATE','의무를 지우다'], ['NEGLIGENT','태만한, 소홀한'], ['ECLECTIC','절충적인, 다방면의'], ['ALLEGIANCE','충성, 충실']]),
+          G(2, '다의어', '평가원 다의어 형용사 — 경직된·타당한·결정적·참신한',
+            '끈적한·소리·비판적·소설이 아닌 평가원 핵심 형용사 뜻',
+            '평가원 독해에서 일상 뜻으로 읽으면 문맥 극성(+/-)이 완전히 뒤집히는 형용사 4선입니다.',
+            'sticky wages/habits(쉽게 안 변하는/경직된), sound argument(타당한 논증), novel approach(참신한 접근).',
+            [['STICKY','경직된, 쉽게 안 변하는'], ['SOUND','타당한, 건전한'], ['CRITICAL','결정적인, 중대한'], ['NOVEL','참신한, 전례 없는']]),
+          G(3, '킬러', "'훼손하다·약화시키다' (- 극성 킬러 동사)",
+            "기반을 무너뜨리고 손상시키는 동사 (특히 compromise='손상시키다' 주의!)",
+            'undermine(아래를 파내 무너뜨리다), erode(서서히 침식하다), impair(기능을 손상시키다), compromise(안전·신뢰를 위태롭게 하다).',
+            'compromise + 명사(health, security, integrity)는 "타협하다"가 아니라 "손상시키다(-)"입니다!',
+            [['UNDERMINE','기반을 약화시키다'], ['ERODE','침식하다, 서서히 훼손하다'], ['IMPAIR','(기능을) 손상시키다'], ['COMPROMISE','손상시키다, 위태롭게 하다']])
+        ]
+      },
+      {
+        day: 13,
+        groups: [
+          G(0, '어근', '어근 -spec-/-spic- (보다 · PIE *spek-)',
+            "앞·뒤·주위를 꿰뚫어 '보다(look)' 어근",
+            'PIE *spek-(보다) → 라틴어 specere. 눈에 확 띄게 보이면 conspicuous, 꿰뚫어 보면 perspicacious, 사방을 살펴 보면 circumspect!',
+            'in retrospect(돌이켜 보면)는 과거와 현재의 시점 대조 시그널로 자주 쓰입니다.',
+            [['CONSPICUOUS','눈에 띄는, 뚜렷한'], ['RETROSPECT','회고, 돌이켜 봄'], ['PERSPICACIOUS','통찰력 있는, 명민한'], ['CIRCUMSPECT','신중한, 조심성 있는']]),
+          G(1, '어근', '어근 -dic-/-dict- (말하다 · PIE *deik-)',
+            "선언하고 가리켜 '말하다(speak)' 어근",
+            'PIE *deik-(가리키다/말하다) → 라틴어 dicere. 반대로 말하면 contradict, 진실을 말한 평결은 verdict!',
+            'be indicative of(~을 나타내다/시사하다)는 인과·증거 추론 문장에 단골 출제됩니다.',
+            [['CONTRADICT','모순되다, 반박하다'], ['PREDICAMENT','곤경, 궁지'], ['VERDICT','평결, 판단'], ['INDICATIVE','~을 나타내는, 시사하는']]),
+          G(2, '다의어', '평가원 다의어 동사 — 인식·준수·진가 인정·해결',
+            "등록·관찰·감사·주소가 아니라 '인식하다·준수하다·파악하다·문제를 다루다'",
+            '고2~고3 평가원 지문에서 빈도 최상위권을 차지하는 학술 동사 4인방입니다.',
+            'register as a crisis(위기로 인식되다), observe rules(규칙을 준수하다), address the issue(문제를 다루다).',
+            [['REGISTER','인식·감지되다, 기록되다'], ['OBSERVE','(규칙·절차를) 준수하다'], ['APPRECIATE','진가·규모를 제대로 알다'], ['ADDRESS','(문제를) 다루다, 해결에 나서다']]),
+          G(3, '킬러', 'Anti-Bias 확증편향·논리 왜곡 4어',
+            '텍스트를 자기 식대로 해석·왜곡하거나 오류에 빠지는 편향 어휘',
+            'construe(특정 방식으로 해석하다), distort(비틀어 왜곡하다), preconception(사전 선입견), fallacy(논리적 오류).',
+            'Anti-Bias Reading과 Track 8 철학·인지심리 3점 킬러 지문의 핵심 어휘입니다.',
+            [['CONSTRUE','(특정 의미로) 해석하다'], ['DISTORT','왜곡하다, 비틀다'], ['PRECONCEPTION','선입견, 편견'], ['FALLACY','논리적 오류, 그릇된 믿음']])
+        ]
+      },
+      {
+        day: 14,
+        groups: [
+          G(0, '어근', '어근 -seq-/-sec- (따르다 · PIE *sekw-)',
+            "뒤를 이어 '따라가다(follow)' 어근",
+            'PIE *sekw-(따르다) → 라틴어 sequi. 연달아 따르면 consecutive, 뒤이어 따르면 subsequent, 굽신거리며 따라가면 obsequious!',
+            'subsequent(그 뒤의/후속의)는 시간 순서(36~39번)의 핵심 시그널입니다.',
+            [['CONSECUTIVE','연속적인, 연이은'], ['SUBSEQUENT','그 뒤의, 후속의'], ['PROSECUTE','기소하다, 끝까지 수행하다'], ['OBSEQUIOUS','아첨하는, 굽신거리는']]),
+          G(1, '어근', '어근 -sta-/-sti-/-sist- (서다 · PIE *sta-)',
+            "한 자리에 굳건히 '서다(stand)' 어근",
+            'PIE *sta-(서다) → 라틴어 stare. 물이 고여 서 있으면 stagnant, 끝까지 버티고 서 있으면 persistent!',
+            'institute는 명사(기관)뿐 아니라 동사 "도입하다/제정하다"로도 평가원에 자주 나옵니다.',
+            [['STAGNANT','정체된, 고여 있는'], ['SUBSTITUTE','대체하다, 대용품'], ['PERSISTENT','지속적인, 끈질긴'], ['INSTITUTE','도입하다, 제정하다 / 기관']]),
+          G(2, '다의어', "평가원 문맥 주의 — '자원을 활용·이용하다' 4어",
+            "부정적 착취뿐 아니라 학술 지문에서 '자원을 적극 활용하다'로 자주 쓰이는 동사",
+            'exploit을 "착취하다(-)"로만 외우면 생태·경제 지문의 긍정(+) 문맥을 오독합니다!',
+            'leverage(지렛대 삼아 극대화하다), capitalize on(기회를 적극 활용하다), harness(자연력을 동력화하다).',
+            [['LEVERAGE','최대한 활용하다'], ['EXPLOIT','(자원·기회를) 적극 활용하다'], ['CAPITALIZE','(기회를) 이용·활용하다'], ['HARNESS','동력화하다, 활용하다']]),
+          G(3, '킬러', "'인정·포기·굴복·미루다' 양보 동사 4어",
+            '주장을 양보하거나 권력을 내려놓고 굴복하는 3점 빈칸 동사',
+            'concede(인정·양보하다), relinquish(권리·통제를 내려놓다), succumb(압력·편향에 굴복하다), defer(미루다/경의를 표해 따르다).',
+            'defer to someone(~의 의견에 따르다)는 postpone(미루다)과 구별해서 알아두어야 합니다.',
+            [['CONCEDE','인정하다, 양보하다'], ['RELINQUISH','포기하다, 내려놓다'], ['SUCCUMB','굴복하다, 넘어가다'], ['DEFER','미루다 / (~에) 따르다']])
+        ]
+      },
+      {
+        day: 15,
+        groups: [
+          G(0, '어근', '어근 -fac-/-fic-/-fect- (만들다 · PIE *dhe-)',
+            "손으로 '만들다·행하다(make)' 어근",
+            'PIE *dhe-(놓다/만들다) → 라틴어 facere. 기술로 만든 인공물은 artifact, 효과를 만들어내는 힘은 efficacy!',
+            'efficacy(효능/효과성)는 self-efficacy(자기효능감)로 심리학 지문에 단골 출제됩니다.',
+            [['ARTIFACT','인공물, 유물'], ['DEFICIENT','부족한, 결핍된'], ['EFFICACY','효능, 효과성'], ['COUNTERFEIT','위조의, 모조품']]),
+          G(1, '어근', '어근 -fer- (나르다 · PIE *bher-)',
+            "의미·자손·차이를 '나르다(carry)' 어근",
+            'PIE *bher-(나르다) → 라틴어 ferre. 자손을 잔뜩 날라 퍼뜨리면 proliferate, 차이를 못 느끼면 indifferent(무관심한)!',
+            'confer A on B(B에게 A를 수여·부여하다)는 학술 지문에서 grant의 동의어로 쓰입니다.',
+            [['CONFER','수여하다 / 협의하다'], ['INFER','추론하다'], ['PROLIFERATE','급증하다, 확산하다'], ['INDIFFERENT','무관심한']]),
+          G(2, '다의어', '평가원 비유 동사 — 근거 두다·고정·함양·촉진',
+            '땅·닻·농사짓다·위탁하다가 학술 지문에서 추상 동사로 확장된 4어',
+            '물리적 행동 이미지가 추상적 논리·사회 관계로 수직 확장된 평가원 1급 동사들입니다.',
+            'be grounded in(~에 근거를 두다), anchor expectations(기대를 고정하다), cultivate habits(습관을 함양하다).',
+            [['GROUND','(~에) 근거를 두다'], ['ANCHOR','고정하다, 기반을 두다'], ['CULTIVATE','함양하다, 기르다'], ['FOSTER','촉진하다, 조성하다']]),
+          G(3, '킬러', '시간(Time)의 그리스·라틴 쌍둥이 어근 (-chron- & -temp-)',
+            '그리스어 chronos와 라틴어 tempus에서 온 시간 개념 4어',
+            '그리스어 chronos(anachronism, synchronize)와 라틴어 tempus(contemporary, temporal)의 만남!',
+            'contemporary는 "현대의"뿐 아니라 "그 당시 동시대의"로도 쓰이니 문맥 시제를 꼭 확인하세요.',
+            [['ANACHRONISM','시대착오'], ['SYNCHRONIZE','동기화하다, 동시에 일어나다'], ['CONTEMPORARY','동시대의, 현대의'], ['TEMPORAL','시간의, 일시적인']])
+        ]
+      },
+      {
+        day: 16,
+        groups: [
+          G(0, '어근', '어근 -rupt-/-frag- (깨뜨리다 · break)',
+            "질서·흐름·규칙을 '부수다(break)' 어근",
+            '라틴어 rumpere(터뜨리다/깨다)와 frangere(부수다). 규칙을 깨뜨리면 infraction(위반)!',
+            'disrupt(방해·붕괴시키다)는 기술 혁신 지문에서 "기존 질서를 뒤흔들다"로 자주 쓰입니다.',
+            [['DISRUPT','방해하다, 붕괴시키다'], ['ABRUPT','갑작스러운, 퉁명스러운'], ['FRAGILE','깨지기 쉬운, 취약한'], ['INFRACTION','규칙 위반']]),
+          G(1, '어근', '어근 -tend-/-tens-/-tent- (뻗다·당기다 · stretch)',
+            "주장이나 시험을 앞으로 '뻗어 내밀다(stretch)' 어근",
+            '라틴어 tendere(뻗다). 맞서 주장을 뻗으면 contend, 겉으로만 뻗어 보이면 ostensible(표면상의)!',
+            'tentative(잠정적인/시험적인)는 과학 가설 지문에서 "확정 전 단계"를 뜻하는 핵심어입니다.',
+            [['CONTEND','주장하다, 다투다'], ['DISTEND','팽창시키다, 부풀리다'], ['OSTENSIBLE','표면상의, 겉보기의'], ['TENTATIVE','잠정적인, 시험적인']]),
+          G(2, '다의어', '평가원 다의어 형용사 — 겉보기의·정당한·순전한·극미한',
+            '단지·분(minute)으로 읽으면 해석이 망가지는 평가원 형용사 함정',
+            'minute [마이뉴트]는 "극미한/세밀한", just는 "정당한/공정한", sheer는 "순전한" 형용사입니다.',
+            'apparent는 "명백한"과 "겉보기의(실제와 다른)" 두 뜻이 모두 출제되므로 문맥 대조 필수!',
+            [['APPARENT','겉보기의 / 명백한'], ['JUST','정당한, 공정한'], ['SHEER','순전한, 엄청난'], ['MINUTE','극미한, 아주 세밀한']]),
+          G(3, '킬러', '진화생물학·생태학 평가원 킬러 4어',
+            '공생·상호 호혜·생태적 지위 등 진화론 지문 단골 개념어',
+            'symbiosis(함께 삶→공생), reciprocity(주고받음→상호 호혜), niche(생물이 차지하는 생태적 지위).',
+            '평가원 생물·사회 지문에서 협력과 진화를 설명할 때 빠지지 않는 4대 개념어입니다.',
+            [['ADAPTATION','적응, 진화적 적응'], ['SYMBIOSIS','공생 관계'], ['RECIPROCITY','상호 호혜성'], ['NICHE','생태적 지위, 틈새']])
+        ]
+      },
+      {
+        day: 17,
+        groups: [
+          G(0, '어근', '어근 -grad-/-gress- (걷다·단계 · L. gradi)',
+            "선을 넘거나 뒤로 '걸어가다(step)' 어근",
+            '라틴어 gradi(걷다). 본론에서 옆으로 걸어나가면 digress, 금지선을 넘어 걸으면 transgress!',
+            'retrograde(퇴행하는/역행하는)는 progressive(진보적인)의 반의어 축입니다.',
+            [['DIGRESS','주제에서 벗어나다'], ['TRANSGRESS','(규범·선을) 넘다, 위반하다'], ['RETROGRADE','퇴행하는, 역행하는'], ['GRADIENT','기울기, 변화도']]),
+          G(1, '어근', '어근 -voc-/-vok- (부르다·목소리 · PIE *wekw-)',
+            "감정·반응·목소리를 '불러내다(call)' 어근",
+            'PIE *wekw-(말하다/부르다). 기억·감정을 불러내면 evoke, 똑같은 목소리가 양쪽에 있으면 equivocal(모호한)!',
+            'advocate는 동사 "옹호하다"와 명사 "옹호자" 둘 다 평가원 대의파악에 빈출됩니다.',
+            [['EVOKE','(감정·기억을) 불러일으키다'], ['PROVOKE','유발하다, 도발하다'], ['ADVOCATE','옹호하다, 지지자'], ['EQUIVOCAL','애매모호한, 다의적인']]),
+          G(2, '다의어', '평가원 다의어 동사 — 헌신·관여·견해 동의·지지',
+            "구독하다(subscribe)가 '견해에 동의하다'로 쓰이는 등 태도·입장 동사 4어",
+            '일상 뜻(저지르다·약혼하다·구독하다) 대신 학술적 입장·태도를 나타내는 동사 4선입니다.',
+            'subscribe to a theory(이론에 동의하다), endorse a policy(정책을 공식 지지하다).',
+            [['COMMIT','전념하다, 헌신하다'], ['ENGAGE','관여하다, 몰입시키다'], ['SUBSCRIBE','(견해·이론에) 동의하다'], ['ENDORSE','공식 지지하다, 승인하다']]),
+          G(3, '킬러', '접두사 in- 위장 함정 (부정이 아닌 강조·내재!)',
+            "앞에 in-이 붙었지만 '아니다(not)'가 아니라 '매우/안쪽에'를 뜻하는 극성 함정",
+            'invaluable(값을 매길 수 없을 만큼 매우 귀중한!), inflammable(불이 잘 붙는!), ingrained(안쪽에 깊이 박힌!).',
+            '부정 접두사 in-으로 착각해 극성(+/-)을 반대로 뒤집는 30번·빈칸 최상급 함정입니다.',
+            [['INVALUABLE','매우 귀중한, 헤아릴 수 없는'], ['INFLAMMABLE','가연성의, 불이 잘 붙는'], ['INGRAINED','깊이 뿌리박힌'], ['INHERENT','내재된, 고유한']])
+        ]
+      },
+      {
+        day: 18,
+        groups: [
+          G(0, '어근', '어근 -scrib-/-script- (쓰다 · L. scribere)',
+            "원인을 돌리거나 경계를 '그어 쓰다(write)' 어근",
+            '라틴어 scribere(쓰다). 주위에 선을 그어 제한하면 circumscribe, 원인을 ~쪽으로 적어 돌리면 ascribe!',
+            'ascribe A to B(A를 B의 탓/원인으로 돌리다)는 attribute A to B와 완벽한 동의어입니다.',
+            [['ASCRIBE','~의 탓/원인으로 돌리다'], ['PRESCRIBE','처방하다, 규정하다'], ['CIRCUMSCRIBE','제한하다, 경계를 긋다'], ['TRANSCRIBE','기록하다, 전사하다']]),
+          G(1, '어근', '어근 -tract- (끌다 · L. trahere)',
+            "핵심을 뽑아내거나 시간을 길게 '끌다(pull)' 어근",
+            '라틴어 trahere(끌다). 앞으로 길게 끌면 protract(연장하다), 뒤로 끌어들이면 retract(철회하다)!',
+            'abstract는 형용사(추상적) 외에 명사(논문 초록), 동사(추출하다)로도 쓰입니다.',
+            [['ABSTRACT','추상적인 / 초록 / 추출하다'], ['EXTRACT','추출하다, 뽑아내다'], ['PROTRACT','(시간을) 길게 끌다, 연장하다'], ['RETRACT','철회하다, 취소하다']]),
+          G(2, '다의어', '평가원 다의어 동사 — 전달·숙고·투사·~하게 만들다',
+            'render(만들다/표현하다), project(예측/투사하다) 등 학술 서술 동사',
+            '평가원 31~34번 빈칸 문장의 핵심 동사 자리에 자주 들어가는 4대 학술 동사입니다.',
+            'render A + 형용사(A를 ~한 상태로 만들다), reflect on(~을 숙고하다), project A onto B(A를 B에 투사하다).',
+            [['CONVEY','(의미·감정을) 전달하다'], ['REFLECT','반영하다 / 숙고하다'], ['PROJECT','투사하다, 예측하다'], ['RENDER','(~한 상태로) 만들다, 표현하다']]),
+          G(3, '킬러', '예술·미학·해석학 평가원 빈출 4어',
+            '숭고미, 모방(미메시스), 예술 정전(canon) 등 예술 지문 핵심어',
+            'aesthetic(미학의), mimesis(자연 모방), sublime(압도적 숭고미), canon(고전 정전/규범 목록).',
+            '예술·철학 지문에서 canon을 대포(cannon)로 혼동하지 않도록 주의하세요!',
+            [['AESTHETIC','미학적인, 심미적인'], ['MIMESIS','모방, 미메시스'], ['SUBLIME','숭고한, 장엄한'], ['CANON','정전, 공인된 규범 목록']])
+        ]
+      },
+      {
+        day: 19,
+        groups: [
+          G(0, '어근', '어근 -gen- (낳다·종류 · PIE *gene-)',
+            "태생·기원·종류를 '낳다(birth)' 어근",
+            'PIE *gene-(낳다). 그 땅에서 태어나면 indigenous(토착의), 같은 종류면 homogeneous(동질적인)!',
+            'ingenious(독창적인/기발한) vs ingenuous(순진한) 철자 구분이 내신·수능 단골입니다.',
+            [['INDIGENOUS','토착의, 고유의'], ['HOMOGENEOUS','동질적인, 균일한'], ['INGENIOUS','기발한, 독창적인'], ['DEGENERATE','퇴화하다, 타락하다']]),
+          G(1, '어근', '어근 -cre-/-cresc- (자라다 · L. crescere)',
+            "이자·수량·소리가 점점 '자라나다(grow)' 어근",
+            '라틴어 crescere(자라다). 함께 자라 굳어지면 concrete(구체적인), 이익이 쌓여 자라면 accrue!',
+            'incremental(점진적인/조금씩 증가하는)은 radical(급진적인)의 반의어 축입니다.',
+            [['CRESCENDO','점점 세게, 절정'], ['ACCRUE','(이익·이자가) 축적되다'], ['CONCRETE','구체적인, 유형의'], ['INCREMENT','증가분, 증분']]),
+          G(2, '다의어', '인과 화살표(→) 유발·수반 킬러 동사',
+            '결과를 필연적으로 수반·촉발하다 (precipitate=급격히 촉발하다!)',
+            '평가원 지문에서 [원인 → 결과] 화살표를 압축하는 고난도 인과 동사 4선입니다.',
+            'entail(필연적으로 수반하다), precipitate(갑작스럽게 촉발하다 — 강수/침전 외 뜻 주의!).',
+            [['ENTAIL','필연적으로 수반하다'], ['ENGENDER','(감정·상황을) 낳다, 유발하다'], ['PRECIPITATE','급격히 촉발하다'], ['PROMPT','즉각 유발하다, 촉구하다']]),
+          G(3, '킬러', 'PIE *krei- (체로 거르다·구별하다) 동계어 4선',
+            "분별력·기준·위선자가 모두 '체로 걸러 가려내다'라는 같은 뿌리에서 왔어요!",
+            'PIE *krei-(체로 거르다) → 라틴어 cernere(discern, discretion) & 그리스어 krinein(criterion, hypocrite=가면 아래 판별자)!',
+            '어원 연결(LINK)의 백미! 겉모습은 달라 보여도 모두 "가려내다/판별하다"에서 파생되었습니다.',
+            [['DISCERN','식별하다, 분별하다'], ['DISCRETION','재량, 신중한 분별력'], ['CRITERION','판단 기준, 척도'], ['HYPOCRITE','위선자']])
+        ]
+      },
+      {
+        day: 20,
+        groups: [
+          G(0, '어근', '어근 -pend-/-pens- (매달다·무게 달다 · L. pendere)',
+            "저울에 매달아 '무게를 재다·기울다(weigh/hang)' 어근",
+            '라틴어 pendere(매달다/무게 재다). 마음속 저울에 달아보면 ponder(숙고하다), 앞으로 기울면 propensity(성향)!',
+            'dispense with(~없이 지내다/생략하다)는 숨은 부정 구문으로 자주 출제됩니다.',
+            [['PONDER','깊이 숙고하다'], ['DISPENSE','분배하다 / (~없이) 지내다'], ['COMPENSATE','보상하다, 상쇄하다'], ['PROPENSITY','성향, 경향']]),
+          G(1, '어근', '어근 -luc-/-lum-/-lus- (빛 · PIE *leuk-)',
+            "어두운 개념을 환하게 '밝히다(light)' 어근",
+            'PIE *leuk-(빛) → 라틴어 lux/lumen. 어려운 개념을 밖으로 밝히면 elucidate, 명쾌하면 lucid!',
+            'illuminate는 "비추다"보다 학술 지문에서 "원리를 명확히 해명하다"로 훨씬 자주 쓰입니다.',
+            [['ELUCIDATE','명확히 설명하다, 해명하다'], ['ILLUMINATE','(원리를) 밝히다, 해명하다'], ['LUCID','명쾌한, 명석한'], ['ILLUSTRIOUS','저명한, 빛나는']]),
+          G(2, '다의어', "'정당화·확증·지지하다' 논증 강화 동사 (+ 극성)",
+            "영장(warrant)이 동사로 '정당화하다·필요로 하다'로 쓰이는 논증 지지 동사",
+            '논증의 타당성을 높여 주는 긍정(+) 극성 동사 4인방입니다.',
+            'warrant further study(추가 연구를 정당화/필요로 하다), bolster an argument(논증을 보강하다).',
+            [['WARRANT','정당화하다, 필요로 하다'], ['CORROBORATE','(증거로) 확증하다'], ['VINDICATE','정당성을 입증하다'], ['BOLSTER','강화하다, 뒷받침하다']]),
+          G(3, '킬러', "'거의 ~않다 / 무시할 만한' 축소·제한 함정어",
+            '지문의 크기를 확 줄여 놓는 부분·준부정 축소 표현',
+            'scarcely(거의 ~않다), mere(단지 ~에 불과한), marginal(미미한/주변적인), negligible(무시해도 될 만큼 작은).',
+            '선지의 극단어([극])와 정면 충돌하는 축소·제한 단서들이므로 절대 건너뛰면 안 됩니다!',
+            [['SCARCELY','거의 ~않다'], ['MERE','단지 ~에 불과한'], ['MARGINAL','미미한, 주변적인'], ['NEGLIGIBLE','무시할 만한, 아주 작은']])
+        ]
+      },
+      {
+        day: 21,
+        groups: [
+          G(0, '어근', '형태(Shape)의 그리스·라틴 쌍 (-morph- & -form-)',
+            "그리스어 morphe와 라틴어 forma에서 온 '형태 변화' 4어",
+            '그리스어 morphe(metamorphosis, amorphous)와 라틴어 forma(conform, transform)의 쌍둥이 어근!',
+            'amorphous(무정형의/형태가 뚜렷하지 않은)는 a-(부정) + morph(형태)로 1초 해독!',
+            [['METAMORPHOSIS','변태, 완전한 탈바꿈'], ['AMORPHOUS','무정형의, 형태가 없는'], ['CONFORM','(규범에) 순응하다, 맞추다'], ['TRANSFORM','완전히 변형시키다']]),
+          G(1, '어근', '어근 -sens-/-sent- (느끼다·방향 · L. sentire)',
+            "함께 느끼면 합의, 다르게 느끼면 반대 — '느끼다(feel)' 어근",
+            '라틴어 sentire(느끼다). 함께 느끼면 consensus(합의), 다르게 느끼면 dissent(이의), 되풀이해 느끼면 resent(분개하다)!',
+            'sentient(지각·감각 능력이 있는)는 AI·동물권 윤리 지문의 1급 빈출 형용사입니다.',
+            [['CONSENSUS','합의, 의견 일치'], ['DISSENT','이의, 반대 의견'], ['RESENT','분개하다, 억울해하다'], ['SENTIENT','지각·감각 능력이 있는']]),
+          G(2, '다의어', '평가원 최종 보스 다의어 동사 (일상뜻 100% 함정)',
+            "자격·확인·성질·무게가 아니라 '조건부 제한하다·억제하다·완화하다·신중히 따지다'",
+            'Season 2의 최종 보스! 일상 뜻으로 읽으면 100% 오답에 빠지는 평가원 동사 4선입니다.',
+            'qualify a claim(주장에 단서를 달아 제한하다), weigh the evidence(증거를 신중히 따지다).',
+            [['QUALIFY','(주장을) 조건부로 제한하다'], ['CHECK','(진행을) 억제하다, 저지하다'], ['TEMPER','(극단을) 완화하다, 누그러뜨리다'], ['WEIGH','(장단점을) 신중히 따지다']]),
+          G(3, '킬러', 'PIE *gno- (알다 · know) 보물 동계어 4선',
+            "인지·진단·악명 높은·서사가 모두 인도유럽조어 *gno-(알다)의 친척!",
+            'PIE *gno-(알다) → cognition(함께 알다), diagnose(꿰뚫어 알다), notorious(널리 알려진→악명 높은), narrative(알고 전하는 이야기)!',
+            'LINK 어원 학습의 최종 보상! 전혀 달라 보이는 4단어가 "알다(*gno-)" 하나로 연결됩니다.',
+            [['COGNITION','인지, 인식 작용'], ['DIAGNOSE','진단하다, 원인을 규명하다'], ['NOTORIOUS','악명 높은'], ['NARRATIVE','서사, 이야기 구조']])
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. PERSISTENCE & APPLICATION STATE
+       ========================================================================= */
+    const STORAGE_KEY = 'zebra_link_connections_s1_s2_v1';
+    let store = { darkMode: false, mixStreak: 0, mixBest: 0, days: {} };
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      store = {
+        darkMode: Boolean(raw.darkMode),
+        mixStreak: Number(raw.mixStreak || 0),
+        mixBest: Number(raw.mixBest || 0),
+        days: raw.days || {}
+      };
+    } catch (e) {}
+
+    function saveStore() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+
+    const app = {
+      mode: 'week1',        // 'week1' | 'week2' | 'week3' | 'mix'
+      currentDayNum: 1,     // 1..21
+      activeGroups: [],     // current 4 groups (either from DAYS or Endless Mix)
+      soundOn: false,
+      audioCtx: null,
+      tiles: [],
+      selected: [],
+      solvedTiers: [],
+      history: [],
+      triedKeys: new Set(),
+      mistakesLeft: 4,
+      hintsUsed: 0,
+      hintStage: 0,
+      hintTargetTier: null,
+      pulsedWords: [],
+      status: 'playing',    // 'playing' | 'won' | 'lost'
+      elapsedSec: 0,
+      timerId: null,
+      isAnimating: false,
+      resetConfirm: false,
+      resetAllConfirm: false,
+      vaultFilter: 'all',
+      vaultSearch: '',
+      teacherAll: false
     };
 
-    let currentLesson = 19; // 기본 19강 선택
-    let currentCardIndex = 0;
-    let isFlipped = false;
-    let currentFlatWordList = [];
+    /* =========================================================================
+       3. WEB AUDIO API GENTLE CHIMES (OFF BY DEFAULT)
+       ========================================================================= */
+    function playChime(kind) {
+      if (!app.soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!app.audioCtx) app.audioCtx = new AC();
+        if (app.audioCtx.state === 'suspended') app.audioCtx.resume();
+        const now = app.audioCtx.currentTime;
+        const tone = (freq, start, dur, vol = 0.07, type = 'sine') => {
+          const osc = app.audioCtx.createOscillator();
+          const g = app.audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, start);
+          g.gain.setValueAtTime(0.001, start);
+          g.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          osc.connect(g);
+          g.connect(app.audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        };
+        if (kind === 'select') tone(520, now, 0.07, 0.04, 'triangle');
+        else if (kind === 'correct') { tone(523.25, now, 0.16, 0.065); tone(659.25, now + 0.08, 0.22, 0.065); }
+        else if (kind === 'wrong') { tone(220, now, 0.13, 0.055, 'sawtooth'); tone(185, now + 0.1, 0.15, 0.045, 'sawtooth'); }
+        else if (kind === 'win') [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, now + i * 0.085, 0.24, 0.07));
+      } catch (e) {}
+    }
 
-    // --- 단원 탭 전환 로직 ---
-    function setLesson(lessonNumber) {
-        currentLesson = lessonNumber;
-        currentCardIndex = 0;
+    /* =========================================================================
+       4. UTILITIES & TOAST
+       ========================================================================= */
+    let toastRef = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastRef);
+      toastRef = setTimeout(() => el.classList.remove('show'), 2100);
+    }
 
-        // 탭 UI 스타일 업데이트 (블루 톤)
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.classList.remove('active');
-            btn.classList.replace('text-blue-800', 'text-slate-500');
-            btn.classList.replace('border-blue-800', 'border-transparent');
-            btn.classList.remove('bg-blue-100');
+    function fmtTime(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getWordTier(word) {
+      for (const g of app.activeGroups) {
+        if (g.words.some(x => x.w === word)) return g.tier;
+      }
+      return -1;
+    }
+
+    function startTimer() {
+      clearInterval(app.timerId);
+      if (app.status !== 'playing') return;
+      app.timerId = setInterval(() => {
+        app.elapsedSec += 1;
+        document.getElementById('timerTag').textContent = `⏱ ${fmtTime(app.elapsedSec)}`;
+      }, 1000);
+    }
+
+    /* =========================================================================
+       5. LOAD DAY & ENDLESS MIX GENERATOR (GUARANTEES 16 UNIQUE WORDS)
+       ========================================================================= */
+    function persistDayIfApplicable() {
+      if (app.mode === 'mix') return;
+      store.days[`day_${app.currentDayNum}`] = {
+        status: app.status,
+        solvedTiers: app.solvedTiers,
+        history: app.history,
+        mistakesLeft: app.mistakesLeft,
+        hintsUsed: app.hintsUsed,
+        elapsedSec: app.elapsedSec,
+        tiles: app.tiles,
+        triedKeys: Array.from(app.triedKeys)
+      };
+      saveStore();
+    }
+
+    function loadDay(dayNum) {
+      clearInterval(app.timerId);
+      app.currentDayNum = dayNum;
+      app.mode = dayNum <= 7 ? 'week1' : (dayNum <= 14 ? 'week2' : 'week3');
+      const dayObj = DAYS.find(d => d.day === dayNum);
+      app.activeGroups = dayObj.groups;
+
+      app.selected = [];
+      app.hintStage = 0;
+      app.hintTargetTier = null;
+      app.pulsedWords = [];
+      app.isAnimating = false;
+      app.resetConfirm = false;
+
+      const saved = store.days[`day_${dayNum}`];
+      if (saved) {
+        app.status = saved.status || 'playing';
+        app.solvedTiers = saved.solvedTiers || [];
+        app.history = saved.history || [];
+        app.mistakesLeft = typeof saved.mistakesLeft === 'number' ? saved.mistakesLeft : 4;
+        app.hintsUsed = saved.hintsUsed || 0;
+        app.elapsedSec = saved.elapsedSec || 0;
+        app.triedKeys = new Set(saved.triedKeys || []);
+        if (saved.tiles && saved.tiles.length > 0 && app.status === 'playing') {
+          app.tiles = saved.tiles;
+        } else if (app.status === 'playing') {
+          const doneSet = new Set(app.solvedTiers);
+          app.tiles = shuffle(app.activeGroups.filter(g => !doneSet.has(g.tier)).flatMap(g => g.words.map(x => x.w)));
+        } else {
+          app.tiles = [];
+        }
+      } else {
+        app.status = 'playing';
+        app.solvedTiers = [];
+        app.history = [];
+        app.mistakesLeft = 4;
+        app.hintsUsed = 0;
+        app.elapsedSec = 0;
+        app.triedKeys = new Set();
+        app.tiles = shuffle(app.activeGroups.flatMap(g => g.words.map(x => x.w)));
+      }
+
+      renderAll();
+      startTimer();
+    }
+
+    function startEndlessMix() {
+      clearInterval(app.timerId);
+      app.mode = 'mix';
+      app.selected = [];
+      app.solvedTiers = [];
+      app.history = [];
+      app.triedKeys = new Set();
+      app.mistakesLeft = 4;
+      app.hintsUsed = 0;
+      app.hintStage = 0;
+      app.hintTargetTier = null;
+      app.pulsedWords = [];
+      app.status = 'playing';
+      app.elapsedSec = 0;
+      app.isAnimating = false;
+      app.resetConfirm = false;
+
+      // Pick 1 Yellow, 1 Green, 1 Blue, 1 Purple from 4 DIFFERENT days with 16 UNIQUE words
+      let chosen = null;
+      for (let attempt = 0; attempt < 200; attempt++) {
+        const shuffledDays = shuffle(DAYS).slice(0, 4);
+        const groups = [0, 1, 2, 3].map(tier => {
+          const g = shuffledDays[tier].groups[tier];
+          return { ...g, sourceDay: shuffledDays[tier].day };
         });
-        const activeTab = document.getElementById(`tab-${lessonNumber}`);
-        activeTab.classList.add('active');
-        activeTab.classList.replace('text-slate-500', 'text-blue-800');
-        activeTab.classList.replace('border-transparent', 'border-blue-800');
-        activeTab.classList.add('bg-blue-100');
-
-        renderList();
-    }
-
-    function renderList() {
-        const listView = document.getElementById('listView');
-        let htmlContent = '';
-        
-        const words = db[currentLesson];
-        currentFlatWordList = words;
-
-        // 그룹별 데이터 분류
-        const groupedData = words.reduce((acc, word) => {
-            if (!acc[word.group]) acc[word.group] = [];
-            acc[word.group].push(word);
-            return acc;
-        }, {});
-
-        for (const [groupName, groupWords] of Object.entries(groupedData)) {
-            htmlContent += `
-                <div class="mb-8">
-                    <h2 class="text-[0.85rem] font-extrabold text-blue-700 uppercase tracking-widest mb-3 pl-1 border-l-4 border-blue-500">${groupName}</h2>
-                    <div class="space-y-3">
-            `;
-            
-            groupWords.forEach((item, index) => {
-                const id = `word-${currentLesson}-${index}`;
-                htmlContent += `
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow duration-300">
-                        <div class="p-4 flex justify-between items-center cursor-pointer active:bg-slate-50" onclick="toggleAccordion('${id}')">
-                            <div class="pr-4">
-                                <h3 class="text-lg font-bold text-slate-800">${item.word}</h3>
-                                <p class="text-sm font-medium text-slate-500 mt-0.5">${item.meaning}</p>
-                            </div>
-                            <div class="w-8 h-8 flex-shrink-0 flex justify-center items-center rounded-full bg-blue-50 text-blue-600">
-                                <i id="icon-${id}" class="fa-solid fa-chevron-down transition-transform duration-300 text-sm"></i>
-                            </div>
-                        </div>
-                        
-                        <div id="content-${id}" class="accordion-content bg-slate-50 px-5 border-t border-slate-100">
-                            <div class="mb-4 mt-2">
-                                <span class="inline-flex items-center bg-blue-100 text-blue-800 text-xs px-2.5 py-1 rounded-md font-bold mb-2 shadow-sm">
-                                    <i class="fa-solid fa-book-open mr-1.5"></i>어원 스토리 (Semantic Shift)
-                                </span>
-                                <p class="text-[0.9rem] text-slate-700 leading-relaxed font-medium break-keep">${item.root}</p>
-                            </div>
-                            <div class="pb-3">
-                                <span class="inline-flex items-center bg-emerald-50 text-emerald-700 border border-emerald-100 text-xs px-2.5 py-1 rounded-md font-bold mb-2">
-                                    <i class="fa-solid fa-link mr-1.5"></i>동계어 (Family)
-                                </span>
-                                <p class="text-sm text-slate-600 font-bold">${item.cognates}</p>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-            htmlContent += `</div></div>`;
+        const allWords = groups.flatMap(g => g.words.map(x => x.w));
+        if (new Set(allWords).size === 16) {
+          chosen = groups;
+          break;
         }
-        listView.innerHTML = htmlContent;
-        updateFlashcard();
+      }
+
+      app.activeGroups = chosen || DAYS[0].groups;
+      app.tiles = shuffle(app.activeGroups.flatMap(g => g.words.map(x => x.w)));
+      renderAll();
+      startTimer();
     }
 
-    // 아코디언 토글 애니메이션
-    function toggleAccordion(id) {
-        const content = document.getElementById(`content-${id}`);
-        const icon = document.getElementById(`icon-${id}`);
-        
-        if (content.classList.contains('open')) {
-            content.classList.remove('open');
-            icon.classList.remove('rotate-180');
+    /* =========================================================================
+       6. RENDERERS
+       ========================================================================= */
+    function renderTopAndNav() {
+      // Overall clear counter
+      let cleared = 0;
+      DAYS.forEach(d => {
+        if (store.days[`day_${d.day}`]?.status === 'won') cleared++;
+      });
+      document.getElementById('progressBadge').textContent = `${cleared}/21 클리어`;
+
+      // Mode tabs
+      document.querySelectorAll('#modeTabs .mode-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === app.mode);
+      });
+
+      const pillsEl = document.getElementById('dayPills');
+      const mixEl = document.getElementById('mixBar');
+
+      if (app.mode === 'mix') {
+        pillsEl.style.display = 'none';
+        mixEl.classList.add('show');
+        document.getElementById('mixInfo').textContent = `🎲 무한 믹스 연승: ${store.mixStreak}연승 (최고 ${store.mixBest})`;
+        const srcDays = app.activeGroups.map(g => `D${String(g.sourceDay || 1).padStart(2, '0')}`).join('·');
+        document.getElementById('subInfoText').textContent = `무한 믹스 조합 (${srcDays}) · 16 고유 단어`;
+      } else {
+        pillsEl.style.display = 'grid';
+        mixEl.classList.remove('show');
+        const list = app.mode === 'week1' ? DAYS.slice(0, 7) : (app.mode === 'week2' ? DAYS.slice(7, 14) : DAYS.slice(14, 21));
+        pillsEl.innerHTML = list.map(d => {
+          const st = store.days[`day_${d.day}`];
+          const isWon = st && st.status === 'won';
+          const isLost = st && st.status === 'lost';
+          const isFlawless = isWon && st.mistakesLeft === 4;
+          const isActive = d.day === app.currentDayNum;
+          const icon = isFlawless ? '👑' : (isWon ? '✓' : (isLost ? '✕' : '·'));
+          return `
+            <button type="button" class="day-pill ${isWon ? 'cleared' : ''} ${isLost ? 'failed' : ''} ${isActive ? 'active' : ''}" data-day="${d.day}">
+              <span>D${String(d.day).padStart(2, '0')}</span>
+              <span class="day-icon">${icon}</span>
+            </button>
+          `;
+        }).join('');
+        document.getElementById('subInfoText').textContent = `Day ${String(app.currentDayNum).padStart(2, '0')} — 4개씩 4그룹을 완성하세요`;
+      }
+
+      document.getElementById('timerTag').textContent = `⏱ ${fmtTime(app.elapsedSec)}`;
+    }
+
+    function renderSolvedStack() {
+      const stack = document.getElementById('solvedStack');
+      stack.innerHTML = app.solvedTiers.map(tier => {
+        const g = app.activeGroups.find(x => x.tier === tier);
+        const m = TIER_META[tier];
+        const glossHTML = g.words.map(item => `
+          <div class="wg-item">
+            <span class="wg-w">${item.w}</span>
+            <span>${item.k}</span>
+          </div>
+        `).join('');
+
+        return `
+          <div class="solved-card ${m.cls}">
+            <div class="sc-top">
+              <div>
+                <div class="sc-tier">${m.emoji} ${m.label} · ${g.tag}${g.sourceDay ? ` (Day ${String(g.sourceDay).padStart(2, '0')})` : ''}</div>
+                <div class="sc-cat">${g.category}</div>
+                <div class="sc-words">${g.words.map(x => x.w).join(' · ')}</div>
+              </div>
+              <button type="button" class="sc-acc-btn" data-acc="${tier}">어원·해설 보기 ▾</button>
+            </div>
+            <div class="sc-notes" id="acc-notes-${tier}">
+              <div class="note-meta">
+                <div><strong>🌱 어원·핵심:</strong> ${g.etymNote}</div>
+                <div style="margin-top:3px;"><strong>🎯 평가원 팁:</strong> ${g.kiceTip}</div>
+              </div>
+              <div class="word-gloss-grid">${glossHTML}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById('boardGrid');
+      if (app.tiles.length === 0) {
+        grid.innerHTML = '';
+        return;
+      }
+      grid.innerHTML = app.tiles.map(word => {
+        const isSel = app.selected.includes(word);
+        const lenCls = word.length >= 12 ? 'xlong-word' : (word.length >= 9 ? 'long-word' : '');
+        const isPulse = app.pulsedWords.includes(word);
+        return `
+          <button type="button" class="word-tile ${isSel ? 'selected' : ''} ${lenCls} ${isPulse ? 'hint-pulse' : ''}" data-word="${word}">
+            ${word}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderControls() {
+      const hb = document.getElementById('hintBanner');
+      if (app.hintStage >= 1 && app.hintTargetTier !== null && app.status === 'playing') {
+        const g = app.activeGroups.find(x => x.tier === app.hintTargetTier);
+        hb.innerHTML = `💡 <strong>힌트 (${TIER_META[g.tier].emoji} ${TIER_META[g.tier].label}):</strong> ${g.hint}` +
+          (app.hintStage >= 2
+            ? ` <span style="color:var(--amber);">(해당 그룹 단어 2개가 반짝입니다!)</span>`
+            : ` <span style="opacity:0.78;">— 한 번 더 누르면 단어 2개 표시</span>`);
+        hb.classList.add('show');
+      } else {
+        hb.classList.remove('show');
+      }
+
+      document.getElementById('dotsWrap').innerHTML = [0, 1, 2, 3]
+        .map(i => `<span class="life-dot ${i >= app.mistakesLeft ? 'lost' : ''}"></span>`)
+        .join('');
+
+      const playing = app.status === 'playing';
+      document.getElementById('statusRow').style.display = playing ? 'flex' : 'none';
+      document.getElementById('controlsRow').style.display = playing ? 'flex' : 'none';
+      document.getElementById('endActions').classList.toggle('show', !playing);
+      document.getElementById('btnRetryEnd').textContent = app.mode === 'mix' ? '🎲 새 믹스 퍼즐' : '↺ 다시 도전';
+
+      document.getElementById('btnShuffle').disabled = !playing || app.isAnimating;
+      document.getElementById('btnDeselect').disabled = !playing || app.selected.length === 0 || app.isAnimating;
+      document.getElementById('btnHint').disabled = !playing || app.isAnimating;
+      document.getElementById('btnSubmit').disabled = !playing || app.selected.length !== 4 || app.isAnimating;
+
+      const rBtn = document.getElementById('btnResetDay');
+      rBtn.classList.toggle('confirming', app.resetConfirm);
+      rBtn.textContent = app.resetConfirm ? '정말 초기화?' : '현재 퍼즐 초기화';
+    }
+
+    function renderAll() {
+      renderTopAndNav();
+      renderSolvedStack();
+      renderBoard();
+      renderControls();
+    }
+
+    /* =========================================================================
+       7. GAMEPLAY MECHANICS
+       ========================================================================= */
+    function toggleWord(word) {
+      if (app.status !== 'playing' || app.isAnimating) return;
+      const idx = app.selected.indexOf(word);
+      if (idx !== -1) {
+        app.selected.splice(idx, 1);
+      } else {
+        if (app.selected.length >= 4) return;
+        app.selected.push(word);
+        playChime('select');
+      }
+      renderBoard();
+      renderControls();
+    }
+
+    function handleHint() {
+      if (app.status !== 'playing' || app.isAnimating) return;
+      const unsolved = app.activeGroups.filter(g => !app.solvedTiers.includes(g.tier)).sort((a, b) => a.tier - b.tier);
+      if (!unsolved.length) return;
+      const target = unsolved[0];
+
+      if (app.hintTargetTier !== target.tier) {
+        app.hintTargetTier = target.tier;
+        app.hintStage = 1;
+        app.pulsedWords = [];
+        app.hintsUsed += 1;
+      } else if (app.hintStage === 1) {
+        app.hintStage = 2;
+        app.pulsedWords = target.words.slice(0, 2).map(x => x.w);
+        app.hintsUsed += 1;
+      } else {
+        showToast('이 그룹의 힌트가 이미 모두 표시되었습니다!');
+        return;
+      }
+      playChime('select');
+      persistDayIfApplicable();
+      renderBoard();
+      renderControls();
+    }
+
+    function handleSubmit() {
+      if (app.status !== 'playing' || app.selected.length !== 4 || app.isAnimating) return;
+
+      const key = [...app.selected].sort().join('|');
+      if (app.triedKeys.has(key)) {
+        showToast('이미 시도한 조합이에요!');
+        return;
+      }
+      app.triedKeys.add(key);
+
+      const guessTiers = app.selected.map(w => getWordTier(w));
+      app.history.push(guessTiers);
+
+      const counts = {};
+      guessTiers.forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      const topTier = Number(top[0]);
+      const topCount = top[1];
+
+      app.isAnimating = true;
+
+      if (topCount === 4) {
+        playChime('correct');
+        const selEls = Array.from(document.querySelectorAll('.word-tile.selected'));
+        selEls.forEach((el, i) => setTimeout(() => el.classList.add('hop'), i * 50));
+
+        setTimeout(() => {
+          app.solvedTiers.push(topTier);
+          app.tiles = app.tiles.filter(w => !app.selected.includes(w));
+          app.selected = [];
+          if (app.hintTargetTier === topTier) {
+            app.hintTargetTier = null;
+            app.hintStage = 0;
+            app.pulsedWords = [];
+          }
+          app.isAnimating = false;
+
+          if (app.solvedTiers.length === 4) {
+            app.status = 'won';
+            clearInterval(app.timerId);
+            playChime('win');
+            if (app.mode === 'mix') {
+              store.mixStreak += 1;
+              if (store.mixStreak > store.mixBest) store.mixBest = store.mixStreak;
+              saveStore();
+            } else {
+              persistDayIfApplicable();
+            }
+            renderAll();
+            setTimeout(openResultsModal, 520);
+          } else {
+            persistDayIfApplicable();
+            renderAll();
+          }
+        }, 400);
+      } else {
+        playChime('wrong');
+        app.mistakesLeft = Math.max(0, app.mistakesLeft - 1);
+        const selEls = Array.from(document.querySelectorAll('.word-tile.selected'));
+        selEls.forEach(el => el.classList.add('shake'));
+
+        showToast(topCount === 3 ? '🔥 1개만 달라요! (One away!)' : '아쉽습니다! 다시 조합해 보세요.');
+
+        setTimeout(() => {
+          selEls.forEach(el => el.classList.remove('shake'));
+          app.isAnimating = false;
+
+          if (app.mistakesLeft === 0) {
+            app.status = 'lost';
+            app.selected = [];
+            app.pulsedWords = [];
+            clearInterval(app.timerId);
+            if (app.mode === 'mix') {
+              store.mixStreak = 0;
+              saveStore();
+            } else {
+              persistDayIfApplicable();
+            }
+            renderAll();
+            revealRemaining();
+          } else {
+            persistDayIfApplicable();
+            renderControls();
+          }
+        }, 460);
+      }
+    }
+
+    function revealRemaining() {
+      const rem = app.activeGroups.filter(g => !app.solvedTiers.includes(g.tier)).sort((a, b) => a.tier - b.tier);
+      if (!rem.length) { openResultsModal(); return; }
+      app.isAnimating = true;
+      rem.forEach((g, i) => {
+        setTimeout(() => {
+          app.solvedTiers.push(g.tier);
+          const gw = g.words.map(x => x.w);
+          app.tiles = app.tiles.filter(w => !gw.includes(w));
+          persistDayIfApplicable();
+          renderAll();
+          if (i === rem.length - 1) {
+            app.isAnimating = false;
+            setTimeout(openResultsModal, 600);
+          }
+        }, (i + 1) * 480);
+      });
+    }
+
+    /* =========================================================================
+       8. RESULTS MODAL & SAFE CLIPBOARD SHARE
+       ========================================================================= */
+    function copySafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 결과가 클립보드에 복사되었습니다!');
+      } catch (e) {
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('📋 결과가 클립보드에 복사되었습니다!'));
+        }
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openResultsModal() {
+      const titleLabel = app.mode === 'mix'
+        ? `무한 믹스 (${store.mixStreak}연승)`
+        : `Day ${String(app.currentDayNum).padStart(2, '0')}`;
+
+      let rank = '다음엔 꼭 클리어! 💪';
+      if (app.status === 'won') {
+        if (app.mistakesLeft === 4 && app.hintsUsed === 0) rank = '👑 무결점 평가원 해독!';
+        else if (app.mistakesLeft >= 2) rank = '✨ 안정적 1등급 어휘 감각';
+        else rank = '💪 아슬아슬 클리어!';
+      }
+
+      const emojiRows = app.history.map(r => `<div>${r.map(t => TIER_META[t].emoji).join('')}</div>`).join('');
+      const emojiText = app.history.map(r => r.map(t => TIER_META[t].emoji).join('')).join('\n');
+
+      const nextDay = app.currentDayNum < 21 ? app.currentDayNum + 1 : 1;
+      const nextBtnText = app.mode === 'mix' ? '새 믹스 퍼즐 →' : `다음 Day ${String(nextDay).padStart(2, '0')} 도전 →`;
+
+      const expHTML = app.activeGroups.map(g => {
+        const m = TIER_META[g.tier];
+        return `
+          <div class="solved-card ${m.cls}" style="animation:none; padding:9px 11px;">
+            <div class="sc-tier">${m.emoji} ${m.label} · ${g.tag}</div>
+            <div class="sc-cat">${g.category}</div>
+            <div class="sc-notes open" style="margin-top:6px; padding-top:6px;">
+              <div class="note-meta">
+                <div><strong>🌱 어원:</strong> ${g.etymNote}</div>
+                <div style="margin-top:2px;"><strong>🎯 팁:</strong> ${g.kiceTip}</div>
+              </div>
+              <div class="word-gloss-grid">
+                ${g.words.map(x => `<div class="wg-item"><span class="wg-w">${x.w}</span><span>${x.k}</span></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('resModalBody').innerHTML = `
+        <div class="rank-hero">
+          <div class="rank-title">${rank}</div>
+          <div class="rank-stats">
+            <span>📌 ${titleLabel}</span>
+            <span>⏱ ${fmtTime(app.elapsedSec)}</span>
+            <span>❌ 실수 ${4 - app.mistakesLeft}/4</span>
+            <span>💡 힌트 ${app.hintsUsed}회</span>
+          </div>
+        </div>
+        <div class="emoji-grid">${emojiRows || '기록 없음'}</div>
+        <div class="modal-btn-row">
+          <button type="button" id="btnCopyRes" class="m-btn m-btn-ok">📋 결과 복사하기</button>
+          <button type="button" id="btnNextPuzzle" class="m-btn m-btn-primary">${nextBtnText}</button>
+        </div>
+        <div style="font-size:12.5px; font-weight:900; margin-top:4px;">전체 어원·다의어 해설</div>
+        <div style="display:flex; flex-direction:column; gap:7px;">${expHTML}</div>
+      `;
+
+      document.getElementById('resultsModal').classList.add('open');
+
+      document.getElementById('btnCopyRes').addEventListener('click', () => {
+        const crown = app.status === 'won' && app.mistakesLeft === 4 ? ' 👑' : '';
+        copySafe(
+          `[얼룩말영어학원 수현T · LINK Connections]\n` +
+          `${titleLabel}${crown} ${app.status === 'won' ? '클리어' : '도전'} (실수 ${4 - app.mistakesLeft}/4 · ⏱ ${fmtTime(app.elapsedSec)})\n` +
+          `${emojiText}`
+        );
+      });
+
+      document.getElementById('btnNextPuzzle').addEventListener('click', () => {
+        document.getElementById('resultsModal').classList.remove('open');
+        if (app.mode === 'mix') startEndlessMix();
+        else loadDay(nextDay);
+      });
+    }
+
+    /* =========================================================================
+       9. REVIEW VAULT MODAL (📖 생존 어원장)
+       ========================================================================= */
+    function renderVault() {
+      const listEl = document.getElementById('vaultList');
+      const q = app.vaultSearch.trim().toLowerCase();
+      const items = [];
+
+      DAYS.forEach(d => {
+        const saved = store.days[`day_${d.day}`];
+        const unlockedSet = new Set(saved?.solvedTiers || []);
+        d.groups.forEach(g => {
+          if (!app.teacherAll && !unlockedSet.has(g.tier)) return;
+          if (app.vaultFilter !== 'all' && g.tag !== app.vaultFilter) return;
+          if (q) {
+            const hay = (
+              g.category + ' ' + g.etymNote + ' ' + g.kiceTip + ' ' +
+              g.words.map(x => x.w + ' ' + x.k).join(' ')
+            ).toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+          items.push({ day: d.day, g });
+        });
+      });
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="vault-empty">${
+          app.teacherAll || q
+            ? '검색 조건에 맞는 어휘 그룹이 없습니다.'
+            : '아직 해금된 그룹이 없습니다.<br />퍼즐을 풀거나 상단 <strong>[교사용 전체 336어 열람]</strong>을 켜서 확인해 보세요!'
+        }</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(({ day, g }) => {
+        const m = TIER_META[g.tier];
+        return `
+          <div class="solved-card ${m.cls}" style="animation:none; padding:9px 11px;">
+            <div class="sc-tier">Day ${String(day).padStart(2, '0')} · ${m.emoji} ${m.label} · ${g.tag}</div>
+            <div class="sc-cat">${g.category}</div>
+            <div class="sc-notes open" style="margin-top:6px; padding-top:6px;">
+              <div class="note-meta">
+                <div><strong>🌱 어원:</strong> ${g.etymNote}</div>
+                <div style="margin-top:2px;"><strong>🎯 팁:</strong> ${g.kiceTip}</div>
+              </div>
+              <div class="word-gloss-grid">
+                ${g.words.map(x => `<div class="wg-item"><span class="wg-w">${x.w}</span><span>${x.k}</span></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       10. EVENT BINDINGS
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Apply saved Dark Mode
+      if (store.darkMode) {
+        document.body.classList.add('dark');
+        document.getElementById('btnDark').classList.add('active');
+        document.getElementById('btnDark').textContent = '☀️ 라이트';
+      }
+
+      loadDay(1);
+
+      // Dark Mode Toggle
+      document.getElementById('btnDark').addEventListener('click', () => {
+        store.darkMode = !store.darkMode;
+        document.body.classList.toggle('dark', store.darkMode);
+        const btn = document.getElementById('btnDark');
+        btn.classList.toggle('active', store.darkMode);
+        btn.textContent = store.darkMode ? '☀️ 라이트' : '🌙 다크';
+        saveStore();
+      });
+
+      // Sound Toggle (OFF by default)
+      document.getElementById('btnSound').addEventListener('click', () => {
+        app.soundOn = !app.soundOn;
+        const btn = document.getElementById('btnSound');
+        btn.classList.toggle('active', app.soundOn);
+        btn.textContent = app.soundOn ? '🔊 소리' : '🔇 소리';
+        if (app.soundOn) playChime('select');
+      });
+
+      // Mode Tabs
+      document.getElementById('modeTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-mode]');
+        if (!tab) return;
+        const m = tab.dataset.mode;
+        if (m === 'week1') loadDay(app.currentDayNum >= 1 && app.currentDayNum <= 7 ? app.currentDayNum : 1);
+        else if (m === 'week2') loadDay(app.currentDayNum >= 8 && app.currentDayNum <= 14 ? app.currentDayNum : 8);
+        else if (m === 'week3') loadDay(app.currentDayNum >= 15 && app.currentDayNum <= 21 ? app.currentDayNum : 15);
+        else startEndlessMix();
+      });
+
+      // Day Pills
+      document.getElementById('dayPills').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-day]');
+        if (!pill) return;
+        loadDay(Number(pill.dataset.day));
+      });
+
+      // New Endless Mix
+      document.getElementById('btnNewMix').addEventListener('click', startEndlessMix);
+
+      // Board Word Tile Click
+      document.getElementById('boardGrid').addEventListener('click', (e) => {
+        const tile = e.target.closest('[data-word]');
+        if (!tile) return;
+        toggleWord(tile.dataset.word);
+      });
+
+      // Solved Accordion Toggle
+      document.getElementById('solvedStack').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-acc]');
+        if (!btn) return;
+        const notes = document.getElementById(`acc-notes-${btn.dataset.acc}`);
+        if (!notes) return;
+        const open = notes.classList.toggle('open');
+        btn.textContent = open ? '해설 접기 ▴' : '어원·해설 보기 ▾';
+      });
+
+      // Controls
+      document.getElementById('btnShuffle').addEventListener('click', () => {
+        if (app.status !== 'playing' || app.isAnimating) return;
+        app.tiles = shuffle(app.tiles);
+        renderBoard();
+      });
+      document.getElementById('btnDeselect').addEventListener('click', () => {
+        app.selected = [];
+        renderBoard();
+        renderControls();
+      });
+      document.getElementById('btnHint').addEventListener('click', handleHint);
+      document.getElementById('btnSubmit').addEventListener('click', handleSubmit);
+      document.getElementById('btnViewRes').addEventListener('click', openResultsModal);
+      document.getElementById('btnRetryEnd').addEventListener('click', () => {
+        if (app.mode === 'mix') startEndlessMix();
+        else {
+          delete store.days[`day_${app.currentDayNum}`];
+          saveStore();
+          loadDay(app.currentDayNum);
+        }
+      });
+
+      // Safe 2-Click Reset
+      let resetT = null;
+      document.getElementById('btnResetDay').addEventListener('click', () => {
+        if (!app.resetConfirm) {
+          app.resetConfirm = true;
+          renderControls();
+          clearTimeout(resetT);
+          resetT = setTimeout(() => { app.resetConfirm = false; renderControls(); }, 3500);
+          return;
+        }
+        clearTimeout(resetT);
+        app.resetConfirm = false;
+        if (app.mode === 'mix') {
+          startEndlessMix();
+          showToast('새 무한 믹스 퍼즐을 불러왔습니다!');
         } else {
-            content.classList.add('open');
-            icon.classList.add('rotate-180');
+          delete store.days[`day_${app.currentDayNum}`];
+          saveStore();
+          loadDay(app.currentDayNum);
+          showToast(`Day ${String(app.currentDayNum).padStart(2, '0')} 퍼즐이 초기화되었습니다.`);
         }
-    }
+      });
 
-    function toggleMode() {
-        const flashcardView = document.getElementById('flashcardView');
-        const modeBtn = document.getElementById('modeToggleBtn');
-        
-        if (flashcardView.classList.contains('hidden')) {
-            flashcardView.classList.remove('hidden');
-            flashcardView.classList.add('flex');
-            modeBtn.innerHTML = '<i class="fa-solid fa-list mr-1"></i> 목록보기';
-            updateFlashcard();
-        } else {
-            flashcardView.classList.add('hidden');
-            flashcardView.classList.remove('flex');
-            modeBtn.innerHTML = '<i class="fa-solid fa-layer-group mr-1"></i> 카드모드';
+      // Modals Close
+      const bindModalClose = (overlayId, closeBtnId) => {
+        const ov = document.getElementById(overlayId);
+        const closeBtn = document.getElementById(closeBtnId);
+        if (!ov || !closeBtn) return;
+        closeBtn.addEventListener('click', () => ov.classList.remove('open'));
+        ov.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('open'); });
+      };
+      bindModalClose('resultsModal', 'closeResModal');
+      bindModalClose('vaultModal', 'closeVaultModal');
+      bindModalClose('rulesModal', 'closeRulesModal');
+
+      document.getElementById('btnRules').addEventListener('click', () => {
+        document.getElementById('rulesModal').classList.add('open');
+      });
+
+      // Review Vault Controls
+      document.getElementById('btnVault').addEventListener('click', () => {
+        renderVault();
+        document.getElementById('vaultModal').classList.add('open');
+      });
+      document.getElementById('chkTeacherAll').addEventListener('change', (e) => {
+        app.teacherAll = e.target.checked;
+        renderVault();
+      });
+      document.getElementById('vaultSearch').addEventListener('input', (e) => {
+        app.vaultSearch = e.target.value;
+        renderVault();
+      });
+      document.getElementById('vaultFilters').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-filter]');
+        if (!pill) return;
+        app.vaultFilter = pill.dataset.filter;
+        document.querySelectorAll('#vaultFilters .f-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        renderVault();
+      });
+
+      // Safe 2-Click Reset All Learning Records in Vault Footer
+      let resetAllT = null;
+      document.getElementById('btnResetAllStore').addEventListener('click', () => {
+        const btn = document.getElementById('btnResetAllStore');
+        if (!app.resetAllConfirm) {
+          app.resetAllConfirm = true;
+          btn.classList.add('confirming');
+          btn.textContent = '정말 전체 초기화?';
+          clearTimeout(resetAllT);
+          resetAllT = setTimeout(() => {
+            app.resetAllConfirm = false;
+            btn.classList.remove('confirming');
+            btn.textContent = '학습 기록 초기화';
+          }, 3500);
+          return;
         }
-    }
-
-    function updateFlashcard() {
-        const item = currentFlatWordList[currentCardIndex];
-        document.getElementById('cardGroup').innerText = `${currentLesson}강 - ${item.group.substring(3)}`; // 번호 제거
-        document.getElementById('cardWord').innerText = item.word;
-        document.getElementById('cardWordBack').innerText = item.word;
-        document.getElementById('cardMeaning').innerText = item.meaning;
-        document.getElementById('cardRoot').innerText = item.root;
-        document.getElementById('cardCognates').innerText = item.cognates;
-        
-        document.getElementById('flashcardCounter').innerText = `${currentCardIndex + 1} / ${currentFlatWordList.length}`;
-        
-        if(isFlipped) {
-            document.getElementById('flashcard').classList.remove('rotate-y-180');
-            isFlipped = false;
-        }
-    }
-
-    function flipCard() {
-        const card = document.getElementById('flashcard');
-        isFlipped = !isFlipped;
-        if (isFlipped) {
-            card.classList.add('rotate-y-180');
-        } else {
-            card.classList.remove('rotate-y-180');
-        }
-    }
-
-    function prevCard() {
-        currentCardIndex = (currentCardIndex > 0) ? currentCardIndex - 1 : currentFlatWordList.length - 1;
-        updateFlashcard();
-    }
-
-    function nextCard() {
-        currentCardIndex = (currentCardIndex < currentFlatWordList.length - 1) ? currentCardIndex + 1 : 0;
-        updateFlashcard();
-    }
-
-    // 앱 초기 실행
-    window.onload = () => {
-        setLesson(19); // 19강 기본 시작
-    };
-</script>
+        clearTimeout(resetAllT);
+        app.resetAllConfirm = false;
+        btn.classList.remove('confirming');
+        btn.textContent = '학습 기록 초기화';
+        store.days = {};
+        store.mixStreak = 0;
+        store.mixBest = 0;
+        saveStore();
+        loadDay(1);
+        renderVault();
+        showToast('모든 학습 기록(Day 01~21 & 믹스)이 초기화되었습니다.');
+      });
+    });
+  </script>
 </body>
 </html>
